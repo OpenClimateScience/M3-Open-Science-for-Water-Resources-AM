@@ -1,0 +1,22 @@
+{
+  "01_Creating_a_Research_Software_Environment": {
+    "en": "en/notebooks/01_Creating_a_Research_Software_Environment.ipynb",
+    "am": "notebooks/01_Creating_a_Research_Software_Environment_AM.ipynb"
+  },
+  "02_Analyzing_a_Global_Precipitation_Data_Cube": {
+    "en": "en/notebooks/02_Analyzing_a_Global_Precipitation_Data_Cube.ipynb",
+    "am": "notebooks/02_Analyzing_a_Global_Precipitation_Data_Cube_AM.ipynb"
+  },
+  "03_Tracking_Changes_to_Research_Code": {
+    "en": "en/notebooks/03_Tracking_Changes_to_Research_Code.ipynb",
+    "am": "notebooks/03_Tracking_Changes_to_Research_Code_AM.ipynb"
+  },
+  "04_Creating_a_Basin-Scale_Water_Budget": {
+    "en": "en/notebooks/04_Creating_a_Basin-Scale_Water_Budget.ipynb",
+    "am": "notebooks/04_Creating_a_Basin-Scale_Water_Budget_AM.ipynb"
+  },
+  "05_Documenting_our_Water_Budget_Workflow": {
+    "en": "en/notebooks/05_Documenting_our_Water_Budget_Workflow.ipynb",
+    "am": "notebooks/05_Documenting_our_Water_Budget_Workflow_AM.ipynb"
+  }
+}

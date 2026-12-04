@@ -1,0 +1,671 @@
+<<<SEG c0 markdown>>>
+<!-- EN
+# M3.3 - Tracking Changes to Research Code
+
+*Part of:* [**Open Science for Water Resources**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources)
+-->
+# M3.3 - በምርምር ኮድ ላይ የሚደረጉ ለውጦችን መከታተል
+
+*የሞጁሉ አካል፦* [**ክፍት ሳይንስ ለውሃ ሀብት**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources)
+
+<<<SEG c1 markdown>>>
+<!-- EN
+In the previous section, we processed IMERG-Final global precipitation data into a monthly precipitation time series for our basin. **It's likely we would want to save and repeat this analysis in the future.** There are several reasons for this:
+
+- We might want to run this analysis for a different basin.
+- We might want to run this analysis for hundreds or thousands of other basins and compare the results.
+- Someone else might ask us to run this analysis for a basin they are interested in; or ask if they can use our code.
+- We might discover a mistake in our analysis that requires us to process the data again (after correcting the mistake).
+
+**For any of these reasons, we should always ask the following question about research code we generate: *Is it likely that someone, including me, will want to run this code again?***
+
+If the answer is "Yes," then we need to think about what comes next. If we change the code in the future, we might unintentionally break something that is currently working. We might decide that new features we added aren't really necessary and the code would be better without them. Someone else might decide to adapt our code for a completely different purpose. And we might want to work with different versions of the same code; for example, a stable version that is commonly used and an experimental version that has more features.
+
+**Source control management (SCM), sometimes called "version control," can help with these issues.** To see how SCM works, let's revisit our precipitation analysis code.
+
+Below, all we've done so far is to combine the code into a single code cell and to move the `import` statements to the top of the code block, where they belong.
+-->
+ባለፈው ክፍል የIMERG-Final ዓለም አቀፍ የዝናብ መረጃን አቀናብረን ለተፋሰሳችን ወርሃዊ የዝናብ የጊዜ ተከታታይ መረጃ (time series) አዘጋጅተናል። **ይህን ትንተና አስቀምጠን ወደፊት መድገም ልንፈልግ የምንችልበት ዕድል ሰፊ ነው።** ለዚህም በርካታ ምክንያቶች አሉ፦
+
+- ይህን ትንተና ለሌላ ተፋሰስ ማስኬድ ልንፈልግ እንችላለን።
+- ይህን ትንተና ለመቶዎች ወይም ለሺዎች ለሚቆጠሩ ሌሎች ተፋሰሶች አስኪደን ውጤቶቹን ማነፃፀር ልንፈልግ እንችላለን።
+- ሌላ ሰው እሱ ለሚፈልገው ተፋሰስ ይህን ትንተና እንድናስኬድለት ሊጠይቀን ይችላል፤ ወይም ኮዳችንን መጠቀም ይችል እንደሆነ ሊጠይቀን ይችላል።
+- በትንተናችን ውስጥ ስህተት አግኝተን፣ ስህተቱን ካስተካከልን በኋላ መረጃውን እንደገና ማቀናበር ሊያስፈልገን ይችላል።
+
+**ከእነዚህ ምክንያቶች በየትኛውም፣ ስለምናዘጋጀው የምርምር ኮድ ሁልጊዜ የሚከተለውን ጥያቄ መጠየቅ አለብን፦ *እኔን ጨምሮ አንድ ሰው ይህን ኮድ እንደገና ለማስኬድ የመፈለጉ ዕድል ሰፊ ነው?***
+
+መልሱ «አዎ» ከሆነ ቀጥሎ ስለሚመጣው ነገር ማሰብ አለብን። ወደፊት ኮዱን ብንቀይር፣ አሁን በትክክል እየሠራ ያለን ነገር ሳናስበው ልናበላሽ እንችላለን። የጨመርናቸው አዳዲስ ተግባራት በእርግጥ አስፈላጊ እንዳልሆኑና ኮዱ ያለ እነሱ የተሻለ እንደሚሆን ልንወስን እንችላለን። ሌላ ሰው ኮዳችንን ፈጽሞ ለተለየ ዓላማ አሻሽሎ ለመጠቀም ሊወስን ይችላል። እንዲሁም ከአንድ ኮድ የተለያዩ ስሪቶች ጋር መሥራት ልንፈልግ እንችላለን፤ ለምሳሌ በብዛት ጥቅም ላይ የሚውል የተረጋጋ ስሪት እና ተጨማሪ ተግባራት ያሉት የሙከራ ስሪት።
+
+**የምንጭ ኮድ ቁጥጥር አስተዳደር (source control management, SCM)፣ አንዳንድ ጊዜ «የስሪት ቁጥጥር (version control)» ተብሎም የሚጠራው፣ እነዚህን ችግሮች ለመፍታት ይረዳናል።** SCM እንዴት እንደሚሠራ ለማየት ወደ ዝናብ ትንተና ኮዳችን እንመለስ።
+
+ከታች ያደረግነው ነገር ቢኖር ኮዱን በአንድ የኮድ ሴል ውስጥ ማጣመርና የ`import` መግለጫዎችን (statements) ትክክለኛ ቦታቸው ወደሆነው የኮዱ አናት ማዛወር ብቻ ነው።
+
+<<<SEG c2.L16.C0 comment>>>
+<!-- EN
+# NOTE: We don't want to re-download the data right now
+-->
+# ማሳሰቢያ፦ መረጃውን አሁን እንደገና ማውረድ አንፈልግም
+
+<<<SEG c2.L17.C0 comment>>>
+<!-- EN
+# results = earthaccess.search_data(
+-->
+# results = earthaccess.search_data(
+
+<<<SEG c2.L18.C0 comment>>>
+<!-- EN
+#     short_name = 'GPM_3IMERGM',
+-->
+#     short_name = 'GPM_3IMERGM',
+
+<<<SEG c2.L19.C0 comment>>>
+<!-- EN
+#     temporal = ('2014-01-01', '2023-12-31'))
+-->
+#     temporal = ('2014-01-01', '2023-12-31'))
+
+<<<SEG c2.L20.C0 comment>>>
+<!-- EN
+# earthaccess.download(results, 'data/IMERG-Final_monthly')
+-->
+# earthaccess.download(results, 'data/IMERG-Final_monthly')
+
+<<<SEG c2.L27.C4 comment>>>
+<!-- EN
+# Only need to do this once, for the first file
+-->
+# ይህን የምናደርገው አንድ ጊዜ ብቻ ነው፤ ለመጀመሪያው ፋይል
+
+<<<SEG c2.L33.C4 comment>>>
+<!-- EN
+# Get the date of this image
+-->
+# የዚህን ምስል ቀን ማግኘት
+
+<<<SEG c2.L37.C4 comment>>>
+<!-- EN
+# Define the missing coordinates
+-->
+# የጎደሉትን መጋጠሚያዎች (coordinates) መግለጽ
+
+<<<SEG c2.L42.C4 comment>>>
+<!-- EN
+# Define the coordinate reference system (CRS) and the spatial coordinates
+-->
+# የመጋጠሚያ ማጣቀሻ ሥርዓቱን (CRS) እና የቦታ መጋጠሚያዎችን መግለጽ
+
+<<<SEG c2.L46.C4 comment>>>
+<!-- EN
+# Clip the IMERG-Final precipitation data to our basin's boundary
+-->
+# የIMERG-Final የዝናብ መረጃን በተፋሰሳችን ወሰን መቁረጥ (clip)
+
+<<<SEG c2.L49.C4 comment>>>
+<!-- EN
+# Save the clipped dataset to be merged with the others
+-->
+# የተቆረጠውን የመረጃ ስብስብ (dataset) ከሌሎቹ ጋር እንዲጣመር ማስቀመጥ
+
+<<<SEG c2.L52.C0 comment>>>
+<!-- EN
+# Merge the datasets together along the "time" axis (i.e., build a time series)
+-->
+# የመረጃ ስብስቦቹን በ"time" ዘንግ በኩል ማጣመር (ማለትም የጊዜ ተከታታይ መረጃ መገንባት)
+
+<<<SEG c2.L55.C0 comment>>>
+<!-- EN
+# Converting from [mm hour-1] to [mm month-1]
+-->
+# ከ[mm hour-1] ወደ [mm month-1] መቀየር
+
+<<<SEG c2.L59.C0 comment>>>
+<!-- EN
+# Compute basin-wide monthly precipitation
+-->
+# በተፋሰሱ ደረጃ ወርሃዊ ዝናብን ማስላት
+
+<<<SEG c3 markdown>>>
+<!-- EN
+---
+
+## Adapting research code for re-use
+
+We started this discussion with the idea that our code will be re-used. When we want to re-use code, we typically write a **function.** **What parts of our analysis could be easily re-written as more general-purpose functions?**
+
+Let's start by decomposing our analysis into a series of simple steps:
+
+1. Download the IMERG-Final data for a given period.
+2. Open one of the IMERG-Final data granules to read the latitude and longitude coordinates.
+3. For each data granule, create an `xarray` Dataset with the proper coordinates.
+4. For each data granule, clip the Dataset to the bounds of our basin.
+5. Merge the Datasets together.
+6. Convert the units of precipitation.
+7. Calculate the basin-wide average monthly precipitation.
+
+Step 3 seems like a good candidate for turning into a general-purpose function. Why? The IMERG-Final data are stored as HDF5 files and we have to do a lot of work to prepare them for use with `xarray`. **The *boilerplate code* we wrote to achieve this isn't specific to our analysis; we'd have to do it every time for every IMERG-Final data granule.**
+-->
+---
+
+## የምርምር ኮድን እንደገና ጥቅም ላይ እንዲውል ማዘጋጀት
+
+ይህን ውይይት የጀመርነው ኮዳችን እንደገና ጥቅም ላይ ይውላል በሚለው ሐሳብ ነው። ኮድን እንደገና መጠቀም ስንፈልግ በአብዛኛው **ፋንክሽን (function)** እንጽፋለን። **ከትንተናችን ውስጥ የትኞቹ ክፍሎች ለአጠቃላይ ጥቅም የሚውሉ ፋንክሽኖች ሆነው በቀላሉ እንደገና ሊጻፉ ይችላሉ?**
+
+ትንተናችንን ወደ ተከታታይ ቀላል ደረጃዎች በመከፋፈል እንጀምር፦
+
+1. ለተወሰነ ጊዜ የIMERG-Final መረጃን ማውረድ።
+2. የኬክሮስና የኬንትሮስ መጋጠሚያዎችን ለማንበብ ከIMERG-Final የመረጃ ግራኑሎች (granules) አንዱን መክፈት።
+3. ለእያንዳንዱ የመረጃ ግራኑል ትክክለኛ መጋጠሚያዎች ያሉት የ`xarray` Dataset መፍጠር።
+4. ለእያንዳንዱ የመረጃ ግራኑል የተፈጠረውን Dataset በተፋሰሳችን ወሰን መቁረጥ።
+5. Datasetዎቹን አንድ ላይ ማጣመር።
+6. የዝናብ መለኪያ አሃዶችን መቀየር።
+7. በተፋሰሱ ደረጃ አማካይ ወርሃዊ ዝናብን ማስላት።
+
+ደረጃ 3 ለአጠቃላይ ጥቅም ወደሚውል ፋንክሽን ለመቀየር ጥሩ ዕጩ ይመስላል። ለምን? የIMERG-Final መረጃ የተቀመጠው በHDF5 ፋይሎች ነው፤ እነዚህን ፋይሎች ከ`xarray` ጋር ለመጠቀም እንዲመቹ ለማዘጋጀት ብዙ ሥራ መሥራት አለብን። **ይህን ለማሳካት የጻፍነው *ተደጋጋሚ መደበኛ ኮድ (boilerplate code)* ለትንተናችን ብቻ የተለየ አይደለም፤ ለእያንዳንዱ የIMERG-Final መረጃ ግራኑል ሁልጊዜ ልንጽፈው ይገባናል።**
+
+<<<SEG c4 markdown>>>
+<!-- EN
+#### &#x1F3C1; Challenge: Re-writing Code as a Function
+-->
+#### &#x1F3C1; ተግዳሮት፦ ኮድን እንደ ፋንክሽን እንደገና መጻፍ
+
+<<<SEG c5 markdown>>>
+<!-- EN
+Functions generally transform inputs (arguments) into outputs (the return value). When looking at existing code to determine if it can be re-written as a function, we might look for parts of our code where *a single argument* is used multiple times.
+
+For example, in this section of our code, we use the `filename` variable a lot!
+
+<code>
+    with h5py.File(<span style = "background-color:yellow;color:black">filename</span>, 'r') as hdf:
+        longitude = hdf['Grid/lon'][:]
+        latitude = hdf['Grid/lat'][:]
+    # Get the date of this image
+    date = datetime.datetime.strptime(<span style = "background-color:yellow;color:black">filename</span>.split('.')[4][0:8], '%Y%m%d')
+    ds0 = xr.open_dataset(
+        <span style = "background-color:yellow;color:black">filename</span>, group = 'Grid', decode_times = False).get(['precipitation'])
+</code>
+<br />
+
+**This suggests that the entire section (above) could be re-written as a function that takes `filename` as an argument. Try writing the function for Step 3 yourself, then compare it with our answer, below.**
+-->
+ፋንክሽኖች በአጠቃላይ ግብአቶችን (አርጉመንቶችን፣ arguments) ወደ ውጤቶች (የሚመለሰው እሴት፣ return value) ይቀይራሉ። ያለን ኮድ እንደ ፋንክሽን እንደገና ሊጻፍ ይችል እንደሆነ ለመወሰን ስንመረምር፣ *አንድ አርጉመንት* በተደጋጋሚ ጥቅም ላይ የዋለባቸውን የኮዳችንን ክፍሎች መፈለግ እንችላለን።
+
+ለምሳሌ በዚህ የኮዳችን ክፍል ውስጥ `filename` የሚለውን ተለዋዋጭ ደጋግመን እንጠቀማለን!
+
+<code>
+    with h5py.File(<span style = "background-color:yellow;color:black">filename</span>, 'r') as hdf:
+        longitude = hdf['Grid/lon'][:]
+        latitude = hdf['Grid/lat'][:]
+    # Get the date of this image
+    date = datetime.datetime.strptime(<span style = "background-color:yellow;color:black">filename</span>.split('.')[4][0:8], '%Y%m%d')
+    ds0 = xr.open_dataset(
+        <span style = "background-color:yellow;color:black">filename</span>, group = 'Grid', decode_times = False).get(['precipitation'])
+</code>
+<br />
+
+**ይህም (ከላይ ያለው) ክፍል በሙሉ `filename`ን እንደ አርጉመንት የሚቀበል ፋንክሽን ሆኖ እንደገና ሊጻፍ እንደሚችል ይጠቁማል። ለደረጃ 3 የሚሆነውን ፋንክሽን ራስዎ ለመጻፍ ይሞክሩ፤ ከዚያም ከታች ካለው የእኛ መልስ ጋር ያነፃፅሩት።**
+
+<<<SEG c6.L25.C4 comment>>>
+<!-- EN
+# Get the date of this image
+-->
+# የዚህን ምስል ቀን ማግኘት
+
+<<<SEG c6.L29.C4 comment>>>
+<!-- EN
+# Define the missing coordinates
+-->
+# የጎደሉትን መጋጠሚያዎች መግለጽ
+
+<<<SEG c6.L34.C4 comment>>>
+<!-- EN
+# Define the coordinate reference system (CRS) and the spatial coordinates
+-->
+# የመጋጠሚያ ማጣቀሻ ሥርዓቱን (CRS) እና የቦታ መጋጠሚያዎችን መግለጽ
+
+<<<SEG c7 markdown>>>
+<!-- EN
+#### &#x1F3AF; Best Practice
+
+There is one important thing to note about our `hdf_to_xarray_dataset()` function.
+
+We already know this function is going to be used inside a `for` loop, so we should think carefully about what happens inside the function. If there's a potentially time-consuming operation that only needs to be done once, we should exclude it from the function. 
+
+We solved this problem by making `longitude` and `latitude` into optional arguments; if the function is going to be used inside a `for` loop, the user can provide these arguments to avoid having to read the HDF5 file with `h5py` multiple times.
+-->
+#### &#x1F3AF; ምርጥ ተሞክሮ
+
+ስለ `hdf_to_xarray_dataset()` ፋንክሽናችን ልብ ልንለው የሚገባ አንድ አስፈላጊ ነገር አለ።
+
+ይህ ፋንክሽን በ`for` ሉፕ (loop) ውስጥ ጥቅም ላይ እንደሚውል አስቀድመን እናውቃለን፤ ስለዚህ በፋንክሽኑ ውስጥ ምን እንደሚከናወን በጥንቃቄ ማሰብ አለብን። ብዙ ጊዜ ሊወስድ የሚችልና አንድ ጊዜ ብቻ መከናወን ያለበት ሥራ ካለ፣ ከፋንክሽኑ ውጭ ልናደርገው ይገባል።
+
+ይህን ችግር የፈታነው `longitude` እና `latitude`ን አማራጭ አርጉመንቶች (optional arguments) በማድረግ ነው፤ ፋንክሽኑ በ`for` ሉፕ ውስጥ የሚውል ከሆነ፣ ተጠቃሚው የHDF5 ፋይሉን በ`h5py` ደጋግሞ ማንበብ እንዳያስፈልገው እነዚህን አርጉመንቶች ማቅረብ ይችላል።
+
+<<<SEG c8 markdown>>>
+<!-- EN
+---
+
+## Version control for research code
+
+With our `hdf5_to_xarray_dataset()` function already defined, we can put the rest of our code into a `main()` function, as below. This enables us to represent the entire workflow as a single Python script. [**You can view the entire script here.**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources/blob/main/notebooks/scripts/basin_precip_version1.py)
+
+```python
+import calendar
+import datetime
+import glob
+import earthaccess
+import numpy as np
+import h5py
+import xarray as xr
+import geopandas
+from pyproj import CRS
+
+BASIN_FILE = '/home/arthur.endsley/Workspace/NTSG/projects/Y2024_TOPS_Training/data/YellowstoneRiver_drainage_WSG84.shp'
+
+def main():
+    auth = earthaccess.login()
+    basin = geopandas.read_file(BASIN_FILE)
+    
+    results = earthaccess.search_data(
+        short_name = 'GPM_3IMERGM',
+        temporal = ('2014-01-01', '2023-12-31'))
+    earthaccess.download(results, 'data/IMERG-Final_monthly')
+    file_list = glob.glob('data/IMERG-Final_monthly/*.HDF5')
+    file_list.sort()
+    
+    datasets = []
+    for i, filename in enumerate(file_list):
+        # Only need to do this once, for the first file
+        if i == 0:
+            with h5py.File(filename, 'r') as hdf:
+                longitude = hdf['Grid/lon'][:]
+                latitude = hdf['Grid/lat'][:]
+
+        # Read the HDF5 file as an xarray Dataset, clip it to
+        #    out basin's boundary
+        ds0 = hdf5_to_xarray_dataset(filename, longitude, latitude)
+        ds_clip = ds0.rio.clip(basin.geometry.values)
+        datasets.append(ds_clip)
+    
+    # Merge the datasets together along the "time" axis (i.e., build a time series)
+    ds = xr.concat(datasets, dim = 'time')
+    
+    # Converting from [mm hour-1] to [mm month-1], then compute basin-wide
+    #    monthly precip.
+    days_in_month = np.array(calendar.mdays)[ds.coords['time.month'].values]
+    ds['precip_monthly'] = ds.precipitation * 24 * days_in_month.reshape((days_in_month.size, 1, 1))
+    precip_series = ds.precip_monthly.mean(['lon','lat']).values
+```
+
+<br />
+-->
+---
+
+## ለምርምር ኮድ የስሪት ቁጥጥር
+
+የ`hdf5_to_xarray_dataset()` ፋንክሽናችንን አስቀድመን ስለገለጽን፣ የቀረውን ኮዳችንን ከታች እንደሚታየው በ`main()` ፋንክሽን ውስጥ ማስቀመጥ እንችላለን። ይህም ሙሉውን የሥራ ሂደት (workflow) እንደ አንድ የPython ስክሪፕት እንድናቀርብ ያስችለናል። [**ሙሉውን ስክሪፕት እዚህ ማየት ይችላሉ።**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources/blob/main/notebooks/scripts/basin_precip_version1.py)
+
+```python
+import calendar
+import datetime
+import glob
+import earthaccess
+import numpy as np
+import h5py
+import xarray as xr
+import geopandas
+from pyproj import CRS
+
+BASIN_FILE = '/home/arthur.endsley/Workspace/NTSG/projects/Y2024_TOPS_Training/data/YellowstoneRiver_drainage_WSG84.shp'
+
+def main():
+    auth = earthaccess.login()
+    basin = geopandas.read_file(BASIN_FILE)
+    
+    results = earthaccess.search_data(
+        short_name = 'GPM_3IMERGM',
+        temporal = ('2014-01-01', '2023-12-31'))
+    earthaccess.download(results, 'data/IMERG-Final_monthly')
+    file_list = glob.glob('data/IMERG-Final_monthly/*.HDF5')
+    file_list.sort()
+    
+    datasets = []
+    for i, filename in enumerate(file_list):
+        # Only need to do this once, for the first file
+        if i == 0:
+            with h5py.File(filename, 'r') as hdf:
+                longitude = hdf['Grid/lon'][:]
+                latitude = hdf['Grid/lat'][:]
+
+        # Read the HDF5 file as an xarray Dataset, clip it to
+        #    out basin's boundary
+        ds0 = hdf5_to_xarray_dataset(filename, longitude, latitude)
+        ds_clip = ds0.rio.clip(basin.geometry.values)
+        datasets.append(ds_clip)
+    
+    # Merge the datasets together along the "time" axis (i.e., build a time series)
+    ds = xr.concat(datasets, dim = 'time')
+    
+    # Converting from [mm hour-1] to [mm month-1], then compute basin-wide
+    #    monthly precip.
+    days_in_month = np.array(calendar.mdays)[ds.coords['time.month'].values]
+    ds['precip_monthly'] = ds.precipitation * 24 * days_in_month.reshape((days_in_month.size, 1, 1))
+    precip_series = ds.precip_monthly.mean(['lon','lat']).values
+```
+
+<br />
+
+<<<SEG c9 markdown>>>
+<!-- EN
+Remember these important lines?
+
+```python
+if __name__ == '__main__':
+    main()
+```
+
+[Review this previous lesson if you need to recall what they are for.](https://github.com/OpenClimateScience/M2-Computational-Climate-Science/blob/main/notebooks/05_Creating_a_Reproducible_Climate_Data_Analysis.ipynb)
+
+#### &#x1F3AF; Best Practice
+
+When we defined the `main()` function, we made one more important change. We moved the file path for our basin's Shapefile, `YellowstoneRiver_drainage_WSG84.shp`, towards the top of the script and defined it as a global variable, `BASIN_FILE`. This helps any future users, including ourselves, to quickly identify what to change if they want to use this script for a different basin.
+-->
+እነዚህን አስፈላጊ መስመሮች ያስታውሳሉ?
+
+```python
+if __name__ == '__main__':
+    main()
+```
+
+[እነዚህ መስመሮች ምን እንደሚሠሩ ማስታወስ ካስፈለገዎት ይህን ያለፈውን ትምህርት ይከልሱ።](https://github.com/OpenClimateScience/M2-Computational-Climate-Science/blob/main/notebooks/05_Creating_a_Reproducible_Climate_Data_Analysis.ipynb)
+
+#### &#x1F3AF; ምርጥ ተሞክሮ
+
+የ`main()` ፋንክሽንን ስንገልጽ አንድ ተጨማሪ አስፈላጊ ለውጥ አድርገናል። የተፋሰሳችን Shapefile (`YellowstoneRiver_drainage_WSG84.shp`) የሚገኝበትን የፋይል መንገድ (path) ወደ ስክሪፕቱ አናት አዛውረን `BASIN_FILE` የሚባል ግሎባል ተለዋዋጭ (global variable) አድርገን ገለጽነው። ይህም እኛን ጨምሮ ወደፊት ስክሪፕቱን የሚጠቀሙ ሰዎች ለሌላ ተፋሰስ ሊጠቀሙበት ሲፈልጉ ምን መቀየር እንዳለባቸው በፍጥነት እንዲለዩ ይረዳቸዋል።
+
+<<<SEG c10 markdown>>>
+<!-- EN
+### Introducing Git
+
+In order to track changes to our research code, we'll use [**Git SCM (link).**](https://git-scm.com/) Git provides version control for code, comparing any new changes in a document to previous version(s). Code changes are tracked for a single **repository,** or collection of code, and Git makes it possible to view and go back to previous versions of the repository. Multiple users with access to the same repository can make changes to the code simultaneously and Git helps merge those changes together. A single repository can have multiple copies on different networks, connected over the internet.
+
+**At the most basic level, Git is useful even for a single user working alone.** If you make a copy of your repository on another network, or on [a website like Github,](https://github.com/) then you automatically have a back-up of your work. And you still benefit from Git's version history.
+
+**To get started with Git, we want to be working inside our project's top folder.** Below is an example of what our project folder, called `h2o`, should look like. **The Python script we are currently working on should be stored in a folder called `scripts`.**
+
+![](./assets/M3_repository.png)
+
+<br />
+
+Our **repository** will also be a collection of files and folders, starting with the top folder, `h2o`, and everything below. However, we will get to decide what files and folders are actually included in the repository.
+
+#### &#x1F6A9; <span style="color:red">Pay Attention</red>
+
+**There are a lot of files in our project folder but we want to be careful about what we add to our repository.** SCM tools like Git are generally only good at tracking changes to plain-text files, like Python scripts. Git is very efficient at identifying and representing changes to plain-text files, where each change is represented as a change to a single line of text.
+
+When we add large **binary files** to our repository, if they ever change in the future, the only way Git can represent that change is to store a second (or a third, or a fourth...) copy of the file. This can make our repository grow very large, very fast. **In general, we want to only add plain-text files, like code and plain-text documentation, to our repository.**
+-->
+### Gitን ማስተዋወቅ
+
+በምርምር ኮዳችን ላይ የሚደረጉ ለውጦችን ለመከታተል [**Git SCM (ሊንክ)**](https://git-scm.com/) እንጠቀማለን። Git ለኮድ የስሪት ቁጥጥር (version control) ያደርጋል፤ በአንድ ሰነድ ላይ የሚደረጉ አዳዲስ ለውጦችን ከቀደሙት ስሪቶች ጋር ያነፃፅራል። የኮድ ለውጦች የሚከታተሉት ለአንድ **ሪፖዚተሪ (repository)**፣ ማለትም ለአንድ የኮድ ስብስብ ነው፤ Git የሪፖዚተሪውን ቀደምት ስሪቶች ለማየትና ወደ እነሱ ለመመለስ ያስችላል። አንድን ሪፖዚተሪ የመጠቀም ፈቃድ ያላቸው በርካታ ተጠቃሚዎች በአንድ ጊዜ በኮዱ ላይ ለውጦችን ማድረግ ይችላሉ፤ Git እነዚህን ለውጦች ለማጣመር ይረዳል። አንድ ሪፖዚተሪ በኢንተርኔት በተገናኙ የተለያዩ ኔትወርኮች ላይ በርካታ ቅጂዎች ሊኖሩት ይችላል።
+
+**በጣም መሠረታዊ በሆነ ደረጃም ቢሆን፣ Git ብቻውን ለሚሠራ አንድ ተጠቃሚም ጠቃሚ ነው።** የሪፖዚተሪዎን ቅጂ በሌላ ኔትወርክ ላይ ወይም [እንደ GitHub ባለ ድረ-ገጽ ላይ](https://github.com/) ካስቀመጡ፣ የሥራዎ ምትኬ (back-up) በራሱ ይኖርዎታል። ከዚህም በተጨማሪ ከGit የስሪት ታሪክ ተጠቃሚ መሆንዎ አይቀርም።
+
+**Gitን መጠቀም ለመጀመር፣ በፕሮጀክታችን ዋና (ከሁሉም በላይ ያለው) ፎልደር ውስጥ ሆነን መሥራት አለብን።** `h2o` የተባለው የፕሮጀክታችን ፎልደር ምን መምሰል እንዳለበት ከታች በምሳሌ ቀርቧል። **አሁን እየሠራንበት ያለው የPython ስክሪፕት `scripts` በሚባል ፎልደር ውስጥ መቀመጥ አለበት።**
+
+![](./assets/M3_repository.png)
+
+<br />
+
+**ሪፖዚተሪያችንም** ከዋናው ፎልደር ከ`h2o` ጀምሮ ከሥሩ ያሉትን ሁሉ የሚያካትት የፋይሎችና የፎልደሮች ስብስብ ይሆናል። ይሁን እንጂ የትኞቹ ፋይሎችና ፎልደሮች በእርግጥ በሪፖዚተሪው ውስጥ እንደሚካተቱ የምንወስነው እኛው ነን።
+
+#### &#x1F6A9; <span style="color:red">ልብ ይበሉ</red>
+
+**በፕሮጀክት ፎልደራችን ውስጥ ብዙ ፋይሎች አሉ፤ ነገር ግን ወደ ሪፖዚተሪያችን የምንጨምራቸውን በጥንቃቄ መምረጥ አለብን።** እንደ Git ያሉ የSCM መሣሪያዎች በአጠቃላይ ለውጦችን በሚገባ መከታተል የሚችሉት እንደ Python ስክሪፕቶች ባሉ ተራ ጽሑፍ (plain-text) ፋይሎች ላይ ብቻ ነው። Git በተራ ጽሑፍ ፋይሎች ላይ የሚደረጉ ለውጦችን በመለየትና በመወከል ረገድ በጣም ቀልጣፋ ነው፤ በእነዚህ ፋይሎች ውስጥ እያንዳንዱ ለውጥ በአንድ የጽሑፍ መስመር ላይ እንደተደረገ ለውጥ ይወከላል።
+
+ትላልቅ **ባይነሪ ፋይሎችን (binary files)** ወደ ሪፖዚተሪያችን ብንጨምርና ወደፊት ቢቀየሩ፣ Git ያንን ለውጥ ሊወክል የሚችለው የፋይሉን ሁለተኛ (ወይም ሦስተኛ፣ ወይም አራተኛ…) ቅጂ በማስቀመጥ ብቻ ነው። ይህም ሪፖዚተሪያችን በጣም በፍጥነት በጣም ትልቅ እንዲሆን ሊያደርገው ይችላል። **በአጠቃላይ ወደ ሪፖዚተሪያችን መጨመር የምንፈልገው እንደ ኮድና የተራ ጽሑፍ ሰነዶች ያሉ ተራ ጽሑፍ ፋይሎችን ብቻ ነው።**
+
+<<<SEG c11 markdown>>>
+<!-- EN
+### Finding a place for our Git repository
+-->
+### ለGit ሪፖዚተሪያችን ቦታ መምረጥ
+
+<<<SEG c12 markdown>>>
+<!-- EN
+**If you've already started working in your project folder (depicted above), make sure you know how to navigate to that folder using the command line. Otherwise, follow the steps below to create a new project folder.**
+
+- The `cd` command, which stands for "change directory," can be used on any system's command line to navigate to a given folder.
+- The `mkdir` command, which stands for "make directory," can be used on any system's command line to create a new folder with a given name.
+- We'll then use `cd` again to go inside the new folder.
+
+#### &#x1FA9F; Windows
+
+On Windows, a good place for our new repository is in your Home folder, which is `C:/Users/username`, where `username` is your username.
+
+```sh
+cd C:/Users/username
+mkdir h2o
+cd h2o
+```
+
+#### &#x1F34E; Mac OS/X
+
+On Mac OS/X, a good place for our new repository is in your Home folder, which is `/Users/username`, where `username` is your username.
+
+```sh
+cd /Users/username
+mkdir h2o
+cd h2o
+```
+
+#### &#x1F427; GNU/Linux
+
+On GNU/Linux, a good place for our new repository is in your Home folder, which is `/home/username`, where `username` is your username.
+
+```sh
+cd /home/username
+mkdir h2o
+cd h2o
+```
+-->
+**በፕሮጀክት ፎልደርዎ (ከላይ በምስሉ የሚታየው) ውስጥ መሥራት ጀምረው ከሆነ፣ በትዕዛዝ መስመር (command line) ወደዚያ ፎልደር እንዴት እንደሚሄዱ ማወቅዎን ያረጋግጡ። ካልሆነ ግን አዲስ የፕሮጀክት ፎልደር ለመፍጠር ከታች ያሉትን ደረጃዎች ይከተሉ።**
+
+- «change directory» (ፎልደር ቀይር) የሚል ትርጉም ያለው የ`cd` ትዕዛዝ፣ በማንኛውም ኮምፒውተር የትዕዛዝ መስመር ላይ ወደ አንድ ፎልደር ለመሄድ ያገለግላል።
+- «make directory» (ፎልደር ፍጠር) የሚል ትርጉም ያለው የ`mkdir` ትዕዛዝ፣ በማንኛውም ኮምፒውተር የትዕዛዝ መስመር ላይ የተሰጠ ስም ያለው አዲስ ፎልደር ለመፍጠር ያገለግላል።
+- ከዚያም ወደ አዲሱ ፎልደር ውስጥ ለመግባት `cd`ን እንደገና እንጠቀማለን።
+
+#### &#x1FA9F; Windows
+
+በWindows ላይ ለአዲሱ ሪፖዚተሪያችን ጥሩ ቦታ የመነሻ (Home) ፎልደርዎ ነው፤ ይህም `C:/Users/username` ሲሆን፣ `username` የእርስዎ የተጠቃሚ ስም ነው።
+
+```sh
+cd C:/Users/username
+mkdir h2o
+cd h2o
+```
+
+#### &#x1F34E; Mac OS/X
+
+በMac OS/X ላይ ለአዲሱ ሪፖዚተሪያችን ጥሩ ቦታ የመነሻ (Home) ፎልደርዎ ነው፤ ይህም `/Users/username` ሲሆን፣ `username` የእርስዎ የተጠቃሚ ስም ነው።
+
+```sh
+cd /Users/username
+mkdir h2o
+cd h2o
+```
+
+#### &#x1F427; GNU/Linux
+
+በGNU/Linux ላይ ለአዲሱ ሪፖዚተሪያችን ጥሩ ቦታ የመነሻ (Home) ፎልደርዎ ነው፤ ይህም `/home/username` ሲሆን፣ `username` የእርስዎ የተጠቃሚ ስም ነው።
+
+```sh
+cd /home/username
+mkdir h2o
+cd h2o
+```
+
+<<<SEG c13 markdown>>>
+<!-- EN
+### Initializing a Git repository
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+**To tell Git that we want to create a new repository,** and to start tracking changes to files within that repository, we use the `git init` command.
+
+
+```sh
+git init
+```
+
+You should see a message similar to the one below:
+```
+Initialized empty Git repository in /home/username/h2o/.git
+```
+
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+**We can check on this status of our repository anytime with the `git status` command.**
+
+```sh
+git status
+```
+
+You should see output similar to the following:
+```
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+```
+
+**What does this mean?**
+
+- Git allows us to work on one or more **branches** at a time. Each **branch** is like a parallel version of the repository. By default, our new repository has a single branch called `main`.
+- Changes to repositories are bundled together in **commits.** A **commit** is a collection of changes that are related to one another; for example, a new feature or a bug fix.
+-->
+### የGit ሪፖዚተሪ መፍጠር (initializing)
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+**አዲስ ሪፖዚተሪ መፍጠር እንደምንፈልግ ለGit ለመንገርና** በዚያ ሪፖዚተሪ ውስጥ ባሉ ፋይሎች ላይ የሚደረጉ ለውጦችን መከታተል ለመጀመር የ`git init` ትዕዛዝን እንጠቀማለን።
+
+
+```sh
+git init
+```
+
+ከታች ያለውን የሚመስል መልእክት ማየት አለብዎት፦
+```
+Initialized empty Git repository in /home/username/h2o/.git
+```
+
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+**የሪፖዚተሪያችንን ሁኔታ በማንኛውም ጊዜ በ`git status` ትዕዛዝ ማረጋገጥ እንችላለን።**
+
+```sh
+git status
+```
+
+የሚከተለውን የሚመስል ውጤት (output) ማየት አለብዎት፦
+```
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+```
+
+**ይህ ምን ማለት ነው?**
+
+- Git በአንድ ጊዜ በአንድ ወይም ከዚያ በላይ **ቅርንጫፎች (branches)** ላይ እንድንሠራ ያስችለናል። እያንዳንዱ **ቅርንጫፍ** ልክ እንደ አንድ ትይዩ የሪፖዚተሪው ስሪት ነው። በነባሪነት (by default) አዲሱ ሪፖዚተሪያችን `main` የሚባል አንድ ቅርንጫፍ ብቻ አለው።
+- በሪፖዚተሪዎች ላይ የሚደረጉ ለውጦች በ**ኮሚቶች (commits)** ተጠቃለው ይያዛሉ። **ኮሚት** እርስ በርስ የተያያዙ ለውጦች ስብስብ ነው፤ ለምሳሌ አንድ አዲስ ተግባር ወይም የአንድ ስህተት (bug) ጥገና።
+
+<<<SEG c14 markdown>>>
+<!-- EN
+### Adding files to the repository
+
+Git also tells us that there is "nothing to commit" yet. That's because our repository has no files. Even if the repository *folder* contains files, Git will only track files that we explicitly tell it to track.
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+**To tell Git to start tracking a file, we use the `git add` command.** If you haven't already created the Python script called `step01_IMERG-Final_monthly_precipitation.py`, do so now and place it into the `scripts` folder, which should be inside the `h2o` folder (see the file tree diagram, above).
+
+```sh
+git add scripts/step01_IMERG-Final_monthly_precipitation.py
+```
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+Now, if we were to check the status of our repository...
+
+```sh
+git status
+```
+
+We would see that we now have added a file to the repository.
+```
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   scripts/step01_IMERG-Final_monthly_precipitation.py
+```
+-->
+### ፋይሎችን ወደ ሪፖዚተሪው መጨመር
+
+Git በተጨማሪም ገና "nothing to commit" («ኮሚት የሚደረግ ምንም ነገር የለም») እንደሆነ ይነግረናል። ይህ የሆነው ሪፖዚተሪያችን ምንም ፋይል ስለሌለው ነው። የሪፖዚተሪው *ፎልደር* ፋይሎችን ቢይዝም እንኳ፣ Git የሚከታተለው እንዲከታተል በግልጽ የነገርነውን ፋይል ብቻ ነው።
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+**አንድን ፋይል መከታተል እንዲጀምር ለGit ለመንገር የ`git add` ትዕዛዝን እንጠቀማለን።** `step01_IMERG-Final_monthly_precipitation.py` የሚባለውን የPython ስክሪፕት እስካሁን ካልፈጠሩ፣ አሁን ይፍጠሩትና በ`scripts` ፎልደር ውስጥ ያስቀምጡት፤ ይህ ፎልደር ደግሞ በ`h2o` ፎልደር ውስጥ መሆን አለበት (ከላይ ያለውን የፋይል ዛፍ ሥዕላዊ መግለጫ ይመልከቱ)።
+
+```sh
+git add scripts/step01_IMERG-Final_monthly_precipitation.py
+```
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+አሁን የሪፖዚተሪያችንን ሁኔታ ብናረጋግጥ…
+
+```sh
+git status
+```
+
+አንድ ፋይል ወደ ሪፖዚተሪው መጨመራችንን እናያለን።
+```
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   scripts/step01_IMERG-Final_monthly_precipitation.py
+```
+
+<<<SEG c15 markdown>>>
+<!-- EN
+### Finalizing changes
+
+Adding a new file also counts as a change to our repository. Therefore, we have a set of changes that we're ready to commit! Committing changes to the repository means that Git will remember them and that we can also revert the repository back to this state.
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+```sh
+git commit -m "Initial commit"
+```
+-->
+### ለውጦችን ማጠናቀቅ
+
+አዲስ ፋይል መጨመርም በሪፖዚተሪያችን ላይ እንደተደረገ ለውጥ ይቆጠራል። ስለዚህ ኮሚት (commit) ለማድረግ ዝግጁ የሆኑ የለውጦች ስብስብ አለን! ለውጦችን ወደ ሪፖዚተሪው ኮሚት ማድረግ ማለት Git እነዚህን ለውጦች ያስታውሳቸዋል፤ እኛም በኋላ ሪፖዚተሪውን ወደዚህ ሁኔታ መመለስ እንችላለን ማለት ነው።
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+```sh
+git commit -m "Initial commit"
+```

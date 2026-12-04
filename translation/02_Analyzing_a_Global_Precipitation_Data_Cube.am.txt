@@ -1,0 +1,433 @@
+<<<SEG c0 markdown>>>
+<!-- EN
+# M3.2 - Analyzing a Global Precipitation Data Cube
+
+*Part of:* [**Open Science for Water Resources**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources)
+-->
+# M3.2 - ዓለም አቀፍ የዝናብ የመረጃ ኪዩብ (data cube) መተንተን
+
+*የሞጁሉ አካል፦* [**ክፍት ሳይንስ ለውሃ ሀብት**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources)
+
+<<<SEG c2 markdown>>>
+<!-- EN
+The terrestrial water cycle consists of **stocks** and **flows** of water. Stocks include any long-term storage of water: lakes, reservoirs, groundwater, and atmospheric water vapor. Flows include any movement of water from one stock to another.
+
+Just like with bank accounts, we can study flows to get a good idea of the overall picture. If we see a lot of money leaving one account, we can infer that the account balance, and the available money, may be low. We might create a budget to quantify money flowing into the account and money flowing out, in order to calculate whether the balance is growing or shrinking.
+
+**To study water availability in a basin or watershed, we can look at the water budget:**
+$$
+P = E + R + \Delta S
+$$
+
+Where:
+
+- $P$ is the precipitation, assumed to be the only way that water enters a basin.
+- $E$ is the **evapotranspiration,** or the sum of water that is evaporated or that is drawn up from the soil by plants (transpired).
+- $R$ is the runoff, or water that leaves the basin through overland flow, usually a central river.
+- $\Delta S$ is the change in storage; this generally means the change in available water, mostly groundwater.
+
+The idea behind the water budget is that after accounting for water inputs ($P$) and outputs ($E$ and $R$), we should be able to quantify how much the basin's available water storage is growing or shrinking ($\Delta S$).
+-->
+የየብስ የውሃ ዑደት የውሃ **ክምችቶችን (stocks)** እና **ፍሰቶችን (flows)** ያካትታል። ክምችቶች ማንኛውንም የረጅም ጊዜ የውሃ ማከማቻ ያጠቃልላሉ፤ ለምሳሌ ሐይቆች፣ የውሃ ማጠራቀሚያዎች፣ የከርሰ ምድር ውሃ እና በከባቢ አየር ውስጥ ያለ የውሃ እንፋሎት። ፍሰቶች ደግሞ ውሃ ከአንድ ክምችት ወደ ሌላው የሚያደርገውን ማንኛውንም እንቅስቃሴ ያካትታሉ።
+
+ልክ እንደ ባንክ ሂሳብ ሁሉ፣ ፍሰቶችን በማጥናት ስለ አጠቃላይ ሁኔታው ጥሩ ግንዛቤ ማግኘት እንችላለን። ከአንድ ሂሳብ ብዙ ገንዘብ ሲወጣ ካየን፣ የሂሳቡ ቀሪ መጠንና ለአገልግሎት የሚገኘው ገንዘብ ዝቅተኛ ሊሆን እንደሚችል መገመት እንችላለን። ቀሪ ሂሳቡ እያደገ ወይም እየቀነሰ መሆኑን ለማስላት፣ ወደ ሂሳቡ የሚገባውንና ከሂሳቡ የሚወጣውን ገንዘብ በቁጥር የሚያሳይ በጀት ልናዘጋጅ እንችላለን።
+
+**በአንድ ተፋሰስ ውስጥ ያለውን የውሃ አቅርቦት ለማጥናት የውሃ ሚዛኑን (water budget) መመልከት እንችላለን፦**
+$$
+P = E + R + \Delta S
+$$
+
+በዚህ ቀመር ውስጥ፦
+
+- $P$ ዝናብ (precipitation) ነው፤ ውሃ ወደ ተፋሰሱ የሚገባበት ብቸኛ መንገድ እንደሆነ ይታሰባል።
+- $E$ **ትነትና የዕፅዋት ትንፋሽ (evapotranspiration)** ነው፤ ይህም የሚተነው ውሃ እና ዕፅዋት ከአፈር ስበው በቅጠሎቻቸው የሚያስወጡት ውሃ (transpiration) ድምር ነው።
+- $R$ የገጽ ፍሳሽ (runoff) ነው፤ ይህም በመሬት ገጽ ላይ በመፍሰስ፣ ብዙውን ጊዜ በማዕከላዊ ወንዝ በኩል፣ ከተፋሰሱ የሚወጣው ውሃ ነው።
+- $\Delta S$ የክምችት ለውጥ ነው፤ ይህ በአጠቃላይ ለአገልግሎት የሚገኘውን ውሃ ለውጥ፣ በተለይም የከርሰ ምድር ውሃን ለውጥ ያመለክታል።
+
+ከውሃ ሚዛን ጀርባ ያለው ሐሳብ ይህ ነው፦ ወደ ተፋሰሱ የሚገባውን ($P$) እና ከተፋሰሱ የሚወጣውን ($E$ እና $R$) ውሃ ካሰላን በኋላ፣ በተፋሰሱ ውስጥ ለአገልግሎት የሚገኘው የውሃ ክምችት ምን ያህል እያደገ ወይም እየቀነሰ እንደሆነ ($\Delta S$) በቁጥር ማወቅ እንችላለን።
+
+<<<SEG c3 markdown>>>
+<!-- EN
+**Here's an illustration of these water flows within a watershed:**
+
+![](./assets/water_budget.png)
+
+[*Image courtesy of the USGS*](https://www.usgs.gov/media/images/components-a-simple-water-budget-part-a-watershed)
+-->
+**በአንድ ተፋሰስ ውስጥ ያሉትን እነዚህን የውሃ ፍሰቶች የሚያሳይ ሥዕል ይኸውና፦**
+
+![](./assets/water_budget.png)
+
+[*ምስሉ የተገኘው ከUSGS ነው*](https://www.usgs.gov/media/images/components-a-simple-water-budget-part-a-watershed)
+
+<<<SEG c4 markdown>>>
+<!-- EN
+So, to compute a water balance, we need at least three things: precipitation, runoff, and evapotranspiration data.
+-->
+ስለዚህ የውሃ ሚዛንን ለማስላት ቢያንስ ሦስት ነገሮች ያስፈልጉናል፦ የዝናብ፣ የገጽ ፍሳሽ እና የትነትና የዕፅዋት ትንፋሽ መረጃ።
+
+<<<SEG c5 markdown>>>
+<!-- EN
+## Download the data
+
+[&#x1F449; **The Shapfiles we'll use in this lesson can be downloaded from this link.**](https://doi.org/10.5281/zenodo.16896169)
+-->
+## መረጃውን ማውረድ
+
+[&#x1F449; **በዚህ ትምህርት የምንጠቀምባቸውን Shapefile ፋይሎች ከዚህ ሊንክ ማውረድ ይችላሉ።**](https://doi.org/10.5281/zenodo.16896169)
+
+<<<SEG c6 markdown>>>
+<!-- EN
+---
+
+## Calculating basin-scale precipitation
+
+The basin we'll consider for this study is the Yellowstone River basin. The runoff of this basin is gauged in the Yellowstone River near Sidney, Montana (U.S.A.).
+-->
+---
+
+## በተፋሰስ ደረጃ ዝናብን ማስላት
+
+በዚህ ጥናት የምንመለከተው ተፋሰስ የሎውስቶን ወንዝ (Yellowstone River) ተፋሰስ ነው። የዚህ ተፋሰስ የገጽ ፍሳሽ የሚለካው በአሜሪካ ሞንታና ግዛት ውስጥ በምትገኘው በሲድኒ (Sidney, Montana) ከተማ አቅራቢያ፣ በሎውስቶን ወንዝ ላይ ነው።
+
+<<<SEG c8 markdown>>>
+<!-- EN
+Below is a plot of our study area, showing the drainage area (basin) of the Yellowstone River. Where the River exits the basin is our gauging station, in eastern Montana.
+-->
+ከታች የጥናት ቦታችንን የሚያሳይ ካርታ አለ፤ ካርታው የሎውስቶን ወንዝን የፍሳሽ ክልል (ተፋሰስ) ያሳያል። ወንዙ ከተፋሰሱ የሚወጣበት ቦታ በምሥራቅ ሞንታና የሚገኘው የውሃ ፍሰት መለኪያ ጣቢያችን (gauging station) ነው።
+
+<<<SEG c10 markdown>>>
+<!-- EN
+### Downloading IMERG-Final precipitation data
+
+To calculate the amount of precipitation entering the basin, we'll use [NASA's IMERG-Final dataset, which was described in detail in a previous lesson.](https://github.com/OpenClimateScience/M1-Open-Climate-Data/blob/main/notebooks/05_Earth_Observation_Data.ipynb) Specifically, we'll use a monthly version of IMERG-Final that estimates the precipitation rate on a global grid.
+
+&#x1F449; [Read the documentation for IMERG-Final monthly data](https://dx.doi.org/10.5067/GPM/IMERG/3B-MONTH/07)
+
+Let's download 10 years of monthly precipitation data, from 2014 through 2023.
+
+&#x1F449; **Note that you must create the directory you want to put the data in, first. Here, we assume you want to put it in a directory called `data/IMERG-Final_monthly`.**
+-->
+### የIMERG-Final የዝናብ መረጃን ማውረድ
+
+ወደ ተፋሰሱ የሚገባውን የዝናብ መጠን ለማስላት [ባለፈው ትምህርት በዝርዝር የተገለጸውን የNASA IMERG-Final የመረጃ ስብስብ](https://github.com/OpenClimateScience/M1-Open-Climate-Data/blob/main/notebooks/05_Earth_Observation_Data.ipynb) እንጠቀማለን። በተለይም በዓለም አቀፍ ፍርግርግ ላይ የዝናብ ምጣኔን (precipitation rate) የሚገምተውን ወርሃዊ የIMERG-Final ስሪት እንጠቀማለን።
+
+&#x1F449; [የIMERG-Final ወርሃዊ መረጃን ሰነድ (documentation) ያንብቡ](https://dx.doi.org/10.5067/GPM/IMERG/3B-MONTH/07)
+
+ከ2014 እስከ 2023 ያለውን የ10 ዓመት ወርሃዊ የዝናብ መረጃ እናውርድ።
+
+&#x1F449; **መረጃውን የሚያስቀምጡበትን ፎልደር አስቀድመው መፍጠር እንዳለብዎ ልብ ይበሉ። እዚህ ላይ መረጃውን `data/IMERG-Final_monthly` በሚባል ፎልደር ውስጥ ማስቀመጥ እንደሚፈልጉ እንገምታለን።**
+
+<<<SEG c13 markdown>>>
+<!-- EN
+### Working with multiple HDF5 files
+
+The IMERG-Final data are in HDF5 format, which can be difficult to work with when we are interested in the spatial coordinates. Our preferred library, `xarray`, doesn't know how to interpret the coordinate systems of HDF5 files, so let's confirm some basic details ourselves after opening one of the data granules with the `h5py` library.
+-->
+### ከበርካታ HDF5 ፋይሎች ጋር መሥራት
+
+የIMERG-Final መረጃ በHDF5 ቅርጸት (format) የተቀመጠ ነው፤ የቦታ መጋጠሚያዎች (spatial coordinates) በሚያስፈልጉን ጊዜ ይህ ቅርጸት ለመሥራት አስቸጋሪ ሊሆን ይችላል። የምንመርጠው ላይብረሪ (library)፣ `xarray`፣ የHDF5 ፋይሎችን የመጋጠሚያ ሥርዓቶች እንዴት መተርጎም እንዳለበት አያውቅም፤ ስለዚህ ከመረጃ ግራኑሎቹ (granules) አንዱን በ`h5py` ላይብረሪ ከፍተን አንዳንድ መሠረታዊ ዝርዝሮችን ራሳችን እናረጋግጥ።
+
+<<<SEG c15 markdown>>>
+<!-- EN
+It seems our data are on a longitude-latitude grid, with 3600 columns and 1800 rows. This corresponds to a spatial resolution of 0.1 degrees. The units of precipitation are millimeters per hour (mm/hr).
+
+We have 10 years of monthly data, so we should have 120 files.
+-->
+መረጃችን በኬንትሮስ-ኬክሮስ (longitude-latitude) ፍርግርግ ላይ ያለ ይመስላል፤ ፍርግርጉ 3600 ዓምዶችና 1800 ረድፎች አሉት። ይህም 0.1 ዲግሪ የቦታ ጥራት (spatial resolution) ማለት ነው። የዝናብ መለኪያ አሃዱ ሚሊሜትር በሰዓት (mm/hr) ነው።
+
+የ10 ዓመት ወርሃዊ መረጃ ስላለን 120 ፋይሎች ሊኖሩን ይገባል።
+
+<<<SEG c17 markdown>>>
+<!-- EN
+The date information for each file can be extracted from the filename.
+-->
+የእያንዳንዱን ፋይል የቀን መረጃ ከፋይሉ ስም ማውጣት ይቻላል።
+
+<<<SEG c19 markdown>>>
+<!-- EN
+Now let's see how we would open these data using `xarray`. 
+
+#### &#x1F6A9; <span style="color:red">Reading HDF5 Files with `xarray`</red>
+
+Again, because it's an HDF5 file, it is difficult for `xarray` to interpret the coordinate systems and structure of the file. So, when using `xr.open_dataset()`, we need to:
+
+- Indicate that the `group` in which our datasets are stored is called `'Grid'`
+- Tell `xarray` not to try and interpret any date or time information: `decode_times = False`
+
+We're only interested in the `'precipitation'` dataset, so we use the `get()` method to subset our `xarray` Dataset to just this variable.
+
+Furthermore, because `xarray` doesn't know much about HDF5 files, we need to use `assign_coords()` to define the coordinates of our data.
+-->
+አሁን ይህን መረጃ `xarray`ን በመጠቀም እንዴት እንደምንከፍተው እንመልከት።
+
+#### &#x1F6A9; <span style="color:red">የHDF5 ፋይሎችን በ`xarray` ማንበብ</red>
+
+አሁንም ቢሆን ፋይሉ HDF5 ስለሆነ፣ `xarray` የፋይሉን የመጋጠሚያ ሥርዓቶችና አወቃቀር መተርጎም ይቸግረዋል። ስለዚህ `xr.open_dataset()`ን ስንጠቀም የሚከተሉትን ማድረግ አለብን፦
+
+- የመረጃ ስብስቦቻችን የተቀመጡበት `group` `'Grid'` እንደሚባል መግለጽ
+- `xarray` ማንኛውንም የቀን ወይም የሰዓት መረጃ ለመተርጎም እንዳይሞክር መንገር፦ `decode_times = False`
+
+የምንፈልገው የ`'precipitation'` የመረጃ ስብስብን ብቻ ስለሆነ፣ የ`xarray` Datasetን ወደዚህ ተለዋዋጭ ብቻ ለመቀነስ የ`get()` ሜተድን (method) እንጠቀማለን።
+
+በተጨማሪም `xarray` ስለ HDF5 ፋይሎች ብዙም ስለማያውቅ፣ የመረጃችንን መጋጠሚያዎች ለመግለጽ `assign_coords()`ን መጠቀም አለብን።
+
+<<<SEG c20.L3.C0 comment>>>
+<!-- EN
+# We only care about the "precipitation" variable, but we want an xarray.Dataset,
+-->
+# የምንፈልገው "precipitation" የሚለውን ተለዋዋጭ ብቻ ነው፤ ውጤቱ ግን xarray.Dataset እንዲሆን እንፈልጋለን፤
+
+<<<SEG c20.L4.C0 comment>>>
+<!-- EN
+#    so we include the name of the variable(s) we want as a list in get()
+-->
+#    ስለዚህ የምንፈልገውን ተለዋዋጭ (ወይም ተለዋዋጮች) ስም እንደ ሊስት በget() ውስጥ እናስገባለን
+
+<<<SEG c20.L7.C0 comment>>>
+<!-- EN
+# Define the missing coordinates
+-->
+# የጎደሉትን መጋጠሚያዎች መግለጽ
+
+<<<SEG c21 markdown>>>
+<!-- EN
+Finally, we're ready to visualize our data. To enhance some of the patterns in the data, let's set `vmax = 1`, so that our colorbar stretches only to 1 mm/hr at the high end.
+
+The plot may look strange because the IMERG-Final product quantifies precipitation over both land and the oceans. However, you should be able to identify western Europe and Iceland in the top-center of the image. Also note that the tropics, as expected, receive a lot of precipitation relative to the rest of the world.
+-->
+በመጨረሻም መረጃችንን በምስል ለማሳየት ዝግጁ ነን። በመረጃው ውስጥ ያሉ አንዳንድ ቅጦችን (patterns) ጎላ አድርገን ለማሳየት `vmax = 1` እናድርግ፤ በዚህም የቀለም መለኪያ አሞሌያችን (colorbar) ከፍተኛው ጫፍ እስከ 1 mm/hr ብቻ ይዘረጋል።
+
+የIMERG-Final ምርት በየብስም ሆነ በውቅያኖሶች ላይ ያለውን ዝናብ ስለሚለካ ግራፉ እንግዳ ሊመስል ይችላል። ይሁን እንጂ በምስሉ የላይኛው መሃል ክፍል ላይ ምዕራብ አውሮፓንና አይስላንድን መለየት መቻል አለብዎት። እንዲሁም እንደሚጠበቀው የሐሩር ክልሎች (tropics) ከሌላው የዓለም ክፍል አንፃር ብዙ ዝናብ እንደሚያገኙ ልብ ይበሉ።
+
+<<<SEG c23 markdown>>>
+<!-- EN
+### Spatial coordinate reference systems
+
+Spatial datasets are special. In addition to the data values they contain (e.g., precipitation), each value is associated with *spatial coordinates* that describe a point on the earth.
+
+Because our datasets are often 2-dimensional, flat representations (like the precipitation data above), we need a way of locating each pixel in our flat dataset on the round earth. A **coordinate reference system (CRS)** describes how the flat representation relates to the earth.
+
+**A CRS is often described using a unique identifier known as an EPSG code,** where EPSG stands for the European Petroleum Survey Group.
+
+&#x1F449; You can learn more about EPSG codes, and look up the code for a specific CRS, at [the epsg.io website.](https://epsg.io/)
+-->
+### የቦታ መጋጠሚያ ማጣቀሻ ሥርዓቶች
+
+የቦታ መረጃ ስብስቦች (spatial datasets) ልዩ ናቸው። ከሚይዟቸው የመረጃ እሴቶች (ለምሳሌ ዝናብ) በተጨማሪ፣ እያንዳንዱ እሴት በምድር ላይ ያለን አንድ ነጥብ ከሚገልጹ *የቦታ መጋጠሚያዎች* ጋር ይያያዛል።
+
+የመረጃ ስብስቦቻችን ብዙውን ጊዜ ባለ 2 ልኬት (2-dimensional) ጠፍጣፋ ውክልናዎች ስለሆኑ (ልክ እንደ ከላይ ያለው የዝናብ መረጃ)፣ በጠፍጣፋው የመረጃ ስብስባችን ውስጥ ያለውን እያንዳንዱን ፒክሰል በክቧ ምድር ላይ የምናገኝበት መንገድ ያስፈልገናል። **የመጋጠሚያ ማጣቀሻ ሥርዓት (coordinate reference system, CRS)** ጠፍጣፋው ውክልና ከምድር ጋር እንዴት እንደሚዛመድ ይገልጻል።
+
+**CRS ብዙውን ጊዜ የሚገለጸው EPSG ኮድ በመባል በሚታወቅ ልዩ መለያ ነው፤** EPSG የEuropean Petroleum Survey Group ምህጻረ ቃል ነው።
+
+&#x1F449; ስለ EPSG ኮዶች የበለጠ ለማወቅና የአንድን CRS ኮድ ለመፈለግ [የepsg.io ድረ-ገጽን](https://epsg.io/) ይጎብኙ።
+
+<<<SEG c24 markdown>>>
+<!-- EN
+### Spatial subsetting of an `xarray` Dataset
+
+This is a global dataset, but we're only interested in precipitation in the Yellowstone River basin. We've previously seen how to subset an `xarray` dataset to a specific point or within a rectangular bounding box. But how can we subset the data to an irregular shape, like a drainage basin?
+
+&#x1F449; **First, we need to define the spatial coordinate system of our data. We can do this by accessing the `rio` property of a Dataset.**
+
+#### &#x1F6A9; <span style="color:red">Pay Attention</red>
+
+**In order for the following example to work, we must have the module `rioxarray` installed.** (It doesn't need to be imported, but it does need to be installed.)
+
+The `rio` property of a Dataset is accessed as `ds.rio`, if the Dataset is named `ds`. `ds.rio` gives us access to all sorts of tools for manipulating the spatial coordinates and attributes of a spatial dataset. It's name comes from the `rasterio` library, which is often abbreviated as `rio`.
+
+**Let's define the coordinate reference system (CRS) of our data using it's EPSG code. For longitude-latitude data, we can usually assume it is best described by the WGS84 Geographic Coordinate System, which has the EPSG code 4326.**
+-->
+### የ`xarray` Datasetን በቦታ ወሰን መቁረጥ (spatial subsetting)
+
+ይህ ዓለም አቀፍ የመረጃ ስብስብ ነው፤ እኛ ግን የምንፈልገው በሎውስቶን ወንዝ ተፋሰስ ውስጥ ያለውን ዝናብ ብቻ ነው። የ`xarray` የመረጃ ስብስብን ለአንድ የተወሰነ ነጥብ ወይም በየወሰን ሳጥን (bounding box) ውስጥ እንዴት እንደምንቆርጥ ከዚህ በፊት አይተናል። ግን መረጃውን እንደ ተፋሰስ ባለ መደበኛ ያልሆነ ቅርጽ እንዴት መቁረጥ እንችላለን?
+
+&#x1F449; **በመጀመሪያ የመረጃችንን የቦታ መጋጠሚያ ሥርዓት መግለጽ ያስፈልገናል። ይህንንም የDatasetን `rio` ንብረት (property) በመጠቀም ማድረግ እንችላለን።**
+
+#### &#x1F6A9; <span style="color:red">ልብ ይበሉ</red>
+
+**የሚከተለው ምሳሌ እንዲሠራ `rioxarray` የተባለው ሞጁል መጫን አለበት።** (ማስገባት (import) አያስፈልግም፤ መጫን ግን ግድ ነው።)
+
+የDataset ስም `ds` ከሆነ፣ የ`rio` ንብረቱን የምናገኘው `ds.rio` ብለን ነው። `ds.rio` የቦታ መረጃ ስብስብን የቦታ መጋጠሚያዎችና ባሕርያት (attributes) ለማስተካከል የሚያገለግሉ ብዙ ዓይነት መሣሪያዎችን እንድናገኝ ያስችለናል። ስሙ የመጣው ብዙውን ጊዜ በአጭሩ `rio` ተብሎ ከሚጠራው `rasterio` ላይብረሪ ነው።
+
+**የመረጃችንን የመጋጠሚያ ማጣቀሻ ሥርዓት (CRS) በEPSG ኮዱ እንግለጽ። ለኬንትሮስ-ኬክሮስ መረጃ፣ በአብዛኛው በተሻለ ሁኔታ የሚገልጸው WGS84 ጂኦግራፊያዊ የመጋጠሚያ ሥርዓት (Geographic Coordinate System) ነው ብለን መገመት እንችላለን፤ የዚህ ሥርዓት EPSG ኮድ 4326 ነው።**
+
+<<<SEG c25.L3.C0 comment>>>
+<!-- EN
+# NOTE: We must have rioxarray installed to be able to access the 
+-->
+# ማሳሰቢያ፦ የxarray Datasetዎችን "rio" ንብረት ለመጠቀም rioxarray መጫን አለበት፤
+
+<<<SEG c25.L4.C0 comment>>>
+<!-- EN
+#  "rio" property of xarray Datasets; here, we define the CRS of this
+-->
+#  እዚህ ላይ ደግሞ ከዚህ ቀደም ያልተገለጸውን CRS
+
+<<<SEG c25.L5.C0 comment>>>
+<!-- EN
+#  dataset, which was previously undefined
+-->
+#  ለዚህ የመረጃ ስብስብ እንገልጻለን
+
+<<<SEG c25.L7.C0 comment>>>
+<!-- EN
+# Tell xarray that this dataset's CRS is the WGS84 Geographic Coordinate System
+-->
+# የዚህ የመረጃ ስብስብ CRS የWGS84 ጂኦግራፊያዊ የመጋጠሚያ ሥርዓት መሆኑን ለxarray እንንገረው
+
+<<<SEG c25.L10.C0 comment>>>
+<!-- EN
+# Also, we need to indicate which of the coordinates correspond to X and Y dimensions
+-->
+# እንዲሁም ከመጋጠሚያዎቹ የትኞቹ ከX እና Y ልኬቶች ጋር እንደሚዛመዱ መግለጽ ያስፈልገናል
+
+<<<SEG c26 markdown>>>
+<!-- EN
+**With the CRS and spatial coordinates defined, it's very easy to clip our precipitation grid to the bounds of our basin.**
+
+#### &#x1F6A9; <span style="color:red">Pay Attention</red>
+
+For this to work, the CRS of our gridded data, `ds`, must be the same as the CRS of our basin, `basin`. We could verify this by asking:
+
+```python
+ds.rio.crs == basin.crs
+```
+-->
+**CRS እና የቦታ መጋጠሚያዎቹ ከተገለጹ በኋላ፣ የዝናብ ፍርግርጋችንን በተፋሰሳችን ወሰን መቁረጥ በጣም ቀላል ነው።**
+
+#### &#x1F6A9; <span style="color:red">ልብ ይበሉ</red>
+
+ይህ እንዲሠራ፣ የፍርግርጋዊ (gridded) መረጃችን `ds` CRS ከተፋሰሳችን `basin` CRS ጋር አንድ ዓይነት መሆን አለበት። ይህንንም እንዲህ ብለን በመጠየቅ ማረጋገጥ እንችላለን፦
+
+```python
+ds.rio.crs == basin.crs
+```
+
+<<<SEG c28 markdown>>>
+<!-- EN
+We can already tell that the new dataset, `ds_clip`, is smaller. Let's plot it, to be sure.
+-->
+አዲሱ የመረጃ ስብስብ `ds_clip` ያነሰ መሆኑን አሁኑኑ መረዳት እንችላለን። እርግጠኛ ለመሆን በግራፍ እናሳየው።
+
+<<<SEG c30 markdown>>>
+<!-- EN
+---
+
+## Creating a data processing pipeline
+
+This worked great for a single Dataset, but we have several files to process. Let's create a `for` loop to deal with them.
+
+The `concat()` function in `xarray` can be used to combine multiple datasets together into a single dataset. Here, because each of our IMERG-Final data granules represents a different date (month), we combine them together along the `time` axis.
+-->
+---
+
+## የመረጃ ማቀናበሪያ የሥራ ሂደት (pipeline) መፍጠር
+
+ይህ ለአንድ Dataset በሚገባ ሠርቷል፤ ነገር ግን የምናቀናብራቸው በርካታ ፋይሎች አሉን። እነሱን ለማስተናገድ የ`for` ሉፕ (loop) እንፍጠር።
+
+በ`xarray` ውስጥ ያለው `concat()` ፋንክሽን (function) በርካታ የመረጃ ስብስቦችን አጣምሮ አንድ የመረጃ ስብስብ ለማድረግ ያገለግላል። እዚህ ላይ እያንዳንዱ የIMERG-Final መረጃ ግራኑላችን የተለያየ ቀንን (ወርን) ስለሚወክል፣ ግራኑሎቹን በ`time` ዘንግ (axis) በኩል እናጣምራቸዋለን።
+
+<<<SEG c31.L10.C4 comment>>>
+<!-- EN
+# Tell xarray that this dataset's CRS is the WGS84 Geographic Coordinate System
+-->
+# የዚህ የመረጃ ስብስብ CRS የWGS84 ጂኦግራፊያዊ የመጋጠሚያ ሥርዓት መሆኑን ለxarray እንንገረው
+
+<<<SEG c31.L13.C4 comment>>>
+<!-- EN
+# Also, we need to indicate which of the coordinates correspond to X and Y dimensions
+-->
+# እንዲሁም ከመጋጠሚያዎቹ የትኞቹ ከX እና Y ልኬቶች ጋር እንደሚዛመዱ መግለጽ ያስፈልገናል
+
+<<<SEG c31.L18.C4 comment>>>
+<!-- EN
+# Only write the file if it doesn't exist (in case we run this again)
+-->
+# ፋይሉን የምንጽፈው ቀድሞ ከሌለ ብቻ ነው (ኮዱን እንደገና ልናስኬደው ስለምንችል)
+
+<<<SEG c31.L21.C0 comment>>>
+<!-- EN
+# Combine the datasets together along the "time" axis
+-->
+# የመረጃ ስብስቦቹን በ"time" ዘንግ በኩል ማጣመር
+
+<<<SEG c32 markdown>>>
+<!-- EN
+## Calculating total basin-wide precipitation rate
+
+Next, we need to convert the units of measurement. We currently have precipitation measured in mm/hr but we have monthly data. To convert from mm/hr to mm/month, we need to figure out how many days are in each month.
+-->
+## በተፋሰሱ ደረጃ ጠቅላላ የዝናብ ምጣኔን ማስላት
+
+ቀጥሎ የመለኪያ አሃዶችን መቀየር ያስፈልገናል። አሁን ያለን ዝናብ በmm/hr የተለካ ቢሆንም መረጃችን ወርሃዊ ነው። ከmm/hr ወደ mm/month ለመቀየር በእያንዳንዱ ወር ውስጥ ስንት ቀናት እንዳሉ ማወቅ አለብን።
+
+<<<SEG c35 markdown>>>
+<!-- EN
+It seems easy enough to multiply our monthly data, with its hourly rate, by the number of days (and 24 hours). However, when we're working with array data, we have to pay attention to the shape of our data.
+-->
+ወርሃዊ መረጃችንን (በሰዓት ምጣኔ የተገለጸውን) በቀናት ብዛት (እና በ24 ሰዓታት) ማባዛት ቀላል ይመስላል። ይሁን እንጂ ከአሬይ (array) መረጃ ጋር ስንሠራ ለመረጃችን ቅርጽ (shape) ትኩረት መስጠት አለብን።
+
+<<<SEG c37 markdown>>>
+<!-- EN
+Our precipitation data are stored as a NumPy array with three axes:
+
+- 120 months
+- 72 rows (each 0.1 degrees latitude)
+- 53 columns (each 0.1 degrees longitude)
+
+When we multiply arrays, they should have the same shape, so we also need to reshape our `days_in_month` array to match the shape of our precipitation data.
+-->
+የዝናብ መረጃችን ሦስት ዘንጎች ባሉት NumPy አሬይ ውስጥ ተቀምጧል፦
+
+- 120 ወራት
+- 72 ረድፎች (እያንዳንዳቸው 0.1 ዲግሪ ኬክሮስ)
+- 53 ዓምዶች (እያንዳንዳቸው 0.1 ዲግሪ ኬንትሮስ)
+
+አሬዮችን ስናባዛ ቅርጻቸው ተመሳሳይ መሆን አለበት፤ ስለዚህ የ`days_in_month` አሬያችንንም ቅርጽ ከዝናብ መረጃችን ቅርጽ ጋር እንዲመሳሰል መቀየር ያስፈልገናል።
+
+<<<SEG c38.L1.C0 comment>>>
+<!-- EN
+# Converting from [mm hour-1] to [mm month-1]
+-->
+# ከ[mm hour-1] ወደ [mm month-1] መቀየር
+
+<<<SEG c39 markdown>>>
+<!-- EN
+**Finally, we're ready to compute the total precipitation for our basin.**
+
+#### &#x1F6A9; <span style="color:red">Computing Total Precipitation</red>
+
+You may be tempted to compute the sum of all the pixels in the basin in order to determine the total precipitation that fell in a given month. However, this would be grossly exaggerating the amount of precipitation, because our units of measurement (mm/hr or mm/month) are tied to a specific spatial area. That is, the vertical height of standing water (measured in mm) corresponds to a fixed area. If the area were larger, the vertical height of water would be lower as the water spreads out to cover the larger area. **We actually want to compute the mean of our basin's precipitation amounts.**
+
+Another way to think about this is to imagine we have a tank with a removable divider, separating the tank into two regions of equal area. On the left of the divider, the water is 4 mm deep. On the right, the water is 2 mm deep. If we removed the divider, how deep would the water be after it settles? It would be 3 mm deep, which corresponds to the average of 2 and 4, not the sum.
+
+&#x1F449; For an `xarray` Dataset, when we are computing the average over the entire basin, we specify that we want to collapse both the `'lon'` and the `'lat'` axes, leaving us with only the `'time'` axis.
+-->
+**በመጨረሻም የተፋሰሳችንን ጠቅላላ ዝናብ ለማስላት ዝግጁ ነን።**
+
+#### &#x1F6A9; <span style="color:red">ጠቅላላ ዝናብን ማስላት</red>
+
+በአንድ ወር ውስጥ የዘነበውን ጠቅላላ ዝናብ ለማወቅ በተፋሰሱ ውስጥ ያሉትን የሁሉንም ፒክሰሎች ድምር ለማስላት ሊፈተኑ ይችላሉ። ነገር ግን ይህ የዝናቡን መጠን እጅግ አጋኖ ያሳያል፤ ምክንያቱም የመለኪያ አሃዶቻችን (mm/hr ወይም mm/month) ከአንድ የተወሰነ የቦታ ስፋት ጋር የተቆራኙ ናቸው። ይኸውም፣ የቆመ ውሃ ቁመታዊ ከፍታ (በmm የሚለካው) ከአንድ ቋሚ ስፋት ጋር ይዛመዳል። ስፋቱ ትልቅ ቢሆን ኖሮ፣ ውሃው ሰፊውን ቦታ ለመሸፈን ስለሚሰራጭ የውሃው ቁመታዊ ከፍታ ዝቅ ይል ነበር። **በእርግጥ ማስላት የምንፈልገው የተፋሰሳችንን የዝናብ መጠኖች አማካይ ነው።**
+
+ይህን በሌላ መንገድ ለመረዳት፣ ተነቃይ መከፋፈያ ያለው አንድ የውሃ ታንከር እንዳለን እናስብ፤ መከፋፈያው ታንከሩን እኩል ስፋት ባላቸው ሁለት ክፍሎች ይከፍለዋል። ከመከፋፈያው በግራ በኩል ያለው ውሃ 4 mm ጥልቀት አለው። በቀኝ በኩል ያለው ደግሞ 2 mm ጥልቀት አለው። መከፋፈያውን ብናነሳው፣ ውሃው ከተረጋጋ በኋላ ጥልቀቱ ስንት ይሆናል? 3 mm ይሆናል፤ ይህም የ2 እና የ4 አማካይ እንጂ ድምራቸው አይደለም።
+
+&#x1F449; ለ`xarray` Dataset በጠቅላላው ተፋሰስ ላይ አማካዩን ስናሰላ፣ የ`'lon'` እና የ`'lat'` ዘንጎችን ሁለቱንም ማጠቃለል (collapse) እንደምንፈልግ እንገልጻለን፤ በዚህም የሚቀረን የ`'time'` ዘንግ ብቻ ይሆናል።
+
+<<<SEG c40.L1.C0 comment>>>
+<!-- EN
+# Compute the mean over all longitude-latitude bins
+-->
+# በሁሉም የኬንትሮስ-ኬክሮስ ሕዋሶች ላይ አማካዩን ማስላት
+
+<<<SEG c40.L4.C0 comment>>>
+<!-- EN
+# Plot the result
+-->
+# ውጤቱን በግራፍ ማሳየት
+
+<<<SEG c41 markdown>>>
+<!-- EN
+Now, we're ready to save our dataset for later use. Let's save it to a netCDF4 file.
+-->
+አሁን የመረጃ ስብስባችንን ለቀጣይ ጥቅም ለማስቀመጥ ዝግጁ ነን። በnetCDF4 ፋይል እናስቀምጠው።

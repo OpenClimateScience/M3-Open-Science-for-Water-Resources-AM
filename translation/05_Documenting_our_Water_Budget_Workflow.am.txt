@@ -1,0 +1,597 @@
+<<<SEG c0 markdown>>>
+<!-- EN
+# M3.5 - Documenting our Water Budget Workflow
+
+*Part of:* [**Open Science for Water Resources**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources)
+-->
+# M3.5 - የውሃ ሚዛን የሥራ ሂደታችንን መሰነድ
+
+*የሞጁሉ አካል፦* [**ክፍት ሳይንስ ለውሃ ሀብት**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources)
+
+<<<SEG c1 markdown>>>
+<!-- EN
+We've now computed the change in storage for the Yellowstone River basin using our water budget equation. **This is a result that we might want to share with our colleagues and broader scientific community.**
+
+**But we're not finished yet!** There are several important questions we should ask ourselves, first:
+
+1. How should we communicate this scientific result? That is, how will it be published?
+2. How do we ensure we get proper credit for this result?
+3. How can others verify the steps that led to the result we claim?
+4. How could others contribute to and ultimately improve upon the work we've started?
+
+**The answer to Question 1 is typically to submit a manuscript for peer review. However, most journals don't accept scientific code or datasets; you're expected to publish those separately.**
+
+- This can lead to uncertain authorship, co-author credit, and licensing concerns (Question 2).
+- Reviewers might not be able to access your code or your data to verify that the analysis was performed correctly (Question 3).
+- And, finally, depending on how we publish our code and our data, others may not be able to easily utilize or contribute toward the work we've started (Question 4), which is inefficient and slows down scientific discovery and innovation.
+-->
+የውሃ ሚዛን (water budget) እኩልታችንን በመጠቀም በየሎውስቶን ወንዝ (Yellowstone River) ተፋሰስ ውስጥ ያለውን የውሃ ክምችት ለውጥ አስልተናል። **ይህ ውጤት ለሥራ ባልደረቦቻችንና ለሰፊው የሳይንስ ማኅበረሰብ ልናካፍለው የምንፈልገው ዓይነት ውጤት ሊሆን ይችላል።**
+
+**ነገር ግን ገና አልጨረስንም!** ከዚያ በፊት ራሳችንን ልንጠይቃቸው የሚገቡ በርካታ አስፈላጊ ጥያቄዎች አሉ፦
+
+1. ይህን ሳይንሳዊ ውጤት እንዴት ማስተላለፍ አለብን? በሌላ አነጋገር፣ እንዴት ይታተማል?
+2. ለዚህ ውጤት ተገቢውን እውቅና (credit) ማግኘታችንን እንዴት እናረጋግጣለን?
+3. ሌሎች ሰዎች እኛ ወዳቀረብነው ውጤት ያደረሱንን ደረጃዎች እንዴት ማረጋገጥ ይችላሉ?
+4. ሌሎች በጀመርነው ሥራ ላይ እንዴት አስተዋጽኦ ሊያደርጉና በመጨረሻም ሥራውን ሊያሻሽሉት ይችላሉ?
+
+**ለጥያቄ 1 የተለመደው መልስ የጥናት ጽሑፍን (manuscript) ለአቻ ግምገማ (peer review) ማቅረብ ነው። ሆኖም አብዛኞቹ ሳይንሳዊ መጽሔቶች ሳይንሳዊ ኮድን ወይም የመረጃ ስብስቦችን አይቀበሉም፤ እነዚህን ለብቻቸው እንዲያሳትሙ ይጠበቅብዎታል።**
+
+- ይህ ደግሞ ደራሲነትን፣ የተባባሪ ደራሲዎችን እውቅናና የፈቃድ (licensing) ጉዳዮችን በተመለከተ ግልጽነት እንዲጎድል ሊያደርግ ይችላል (ጥያቄ 2)።
+- ገምጋሚዎች ትንታኔው በትክክል መሠራቱን ለማረጋገጥ ኮድዎን ወይም መረጃዎን ማግኘት ላይችሉ ይችላሉ (ጥያቄ 3)።
+- በመጨረሻም፣ ኮዳችንንና መረጃችንን በምናሳትምበት መንገድ ላይ በመመሥረት፣ ሌሎች የጀመርነውን ሥራ በቀላሉ ለመጠቀም ወይም በእሱ ላይ አስተዋጽኦ ለማድረግ ላይችሉ ይችላሉ (ጥያቄ 4)፤ ይህ ደግሞ ቅልጥፍና የጎደለው ከመሆኑም በላይ ሳይንሳዊ ግኝትንና ፈጠራን ያዘገያል።
+
+<<<SEG c2 markdown>>>
+<!-- EN
+---
+
+## Publishing reproducible scientific workflows
+
+**At this point, you may be thinking about that Git repository we created back in Section 3.** The very questions we've raised here can be addressed using Git and an online community called [Github.](https://github.com/)
+
+&#x1F449; [**Sign up for a Github account here.**](https://github.com/signup) This will allow you to put your Git repository online for others to access.
+-->
+---
+
+## ሊደገሙ የሚችሉ (reproducible) ሳይንሳዊ የሥራ ሂደቶችን (workflows) ማሳተም
+
+**በዚህ ጊዜ በክፍል 3 የፈጠርነውን የGit ሪፖዚተሪ (repository) እያሰቡ ሊሆን ይችላል።** እዚህ ያነሳናቸውን ጥያቄዎች በሙሉ Gitን እና [GitHub](https://github.com/) የተባለውን የበይነ መረብ ማኅበረሰብ በመጠቀም መመለስ ይቻላል።
+
+&#x1F449; [**የGitHub መለያ (account) እዚህ ይክፈቱ።**](https://github.com/signup) ይህም ሌሎች ሰዎች እንዲያገኙት የGit ሪፖዚተሪዎን በበይነ መረብ ላይ ለማስቀመጥ ያስችልዎታል።
+
+<<<SEG c3 markdown>>>
+<!-- EN
+### Putting your repository on Github
+
+We already initialized our Git repository, in the `h2o` folder, so we're ready for the next step. Because Git is a *distributed* source-control management (SCM) system, code changes can be shared between every copy of the same Git repository. A Git repository on Github is just like a copy of your repository on another computer. We just need to tell Git that there is another copy of the repository out there, so we can synchronize the two repositories.
+
+**First, let's create a new, empty Git repository on Github.** [Detailed instructions can be found here,](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository) but we'll walk through the basics. After logging in with your Github credentials, look for the `+` icon at the top-right of the Github website. Clicking on this will give you a drop-down menu with several options, including "New Repository." See the screenshot below.
+
+![How to create a new Git repository on Github.com](./assets/M3_new_git_repo.png)
+
+On the next screen, the only thing we need to do is to **give the repository a name.** It doesn't have to be the same as the name on your file system (currently, `h2o`), but it probably should be the same.
+
+#### &#x1F6A9; <span style="color:red">Pay Attention</red>
+
+You have several other options related to setting up a new repository. Github can initialize the new repository with a LICENSE, a README file, and other things. **However, because we already have a Git repository (on our local file system), we don't want Github to initialize the new repository with anything in it.** As we'll see, starting with an empty repository on Github makes it easier for us to copy our local repository to Github's website.
+
+When you create an empty repository on Github, you'll see the instructions for what to do next, to **"push an existing repository from the command line."** But we've also provided those instructions below.
+-->
+### ሪፖዚተሪዎን በGitHub ላይ ማስቀመጥ
+
+የGit ሪፖዚተሪያችንን በ`h2o` ፎልደር ውስጥ አስቀድመን ስላስጀመርን (initialize)፣ ለቀጣዩ ደረጃ ዝግጁ ነን። Git *የተሰራጨ* (distributed) የምንጭ ኮድ አስተዳደር ሥርዓት (source-control management, SCM) ስለሆነ፣ የኮድ ለውጦች በአንድ የGit ሪፖዚተሪ ቅጂዎች ሁሉ መካከል ሊጋሩ ይችላሉ። በGitHub ላይ ያለ የGit ሪፖዚተሪ ልክ በሌላ ኮምፒውተር ላይ እንዳለ የሪፖዚተሪዎ ቅጂ ነው። ሁለቱን ሪፖዚተሪዎች ለማመሳሰል እንድንችል፣ ሌላ የሪፖዚተሪው ቅጂ ሌላ ቦታ እንዳለ ለGit መንገር ብቻ ያስፈልገናል።
+
+**በመጀመሪያ በGitHub ላይ አዲስ፣ ባዶ የGit ሪፖዚተሪ እንፍጠር።** [ዝርዝር መመሪያዎችን እዚህ ማግኘት ይችላሉ፤](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository) እኛ ግን መሠረታዊ ደረጃዎቹን አብረን እንመለከታለን። በGitHub የመግቢያ መረጃዎ (credentials) ከገቡ በኋላ፣ በGitHub ድረ ገጽ የላይኛው ቀኝ ጥግ ላይ ያለውን የ`+` ምልክት ይፈልጉ። ይህን ሲጫኑ፣ «New Repository» (አዲስ ሪፖዚተሪ) የሚለውን ጨምሮ በርካታ አማራጮችን የያዘ ተቆልቋይ ምናሌ ይመጣል። ከዚህ በታች ያለውን የስክሪን ምስል ይመልከቱ።
+
+![በGitHub.com ላይ አዲስ የGit ሪፖዚተሪ እንዴት እንደሚፈጠር](./assets/M3_new_git_repo.png)
+
+በቀጣዩ ገጽ ላይ ማድረግ ያለብን ብቸኛው ነገር **ለሪፖዚተሪው ስም መስጠት** ነው። ስሙ በኮምፒውተርዎ የፋይል ሥርዓት ላይ ካለው ስም (በአሁኑ ጊዜ `h2o`) ጋር አንድ መሆን የግድ አይደለም፤ ሆኖም አንድ ቢሆን ይመረጣል።
+
+#### &#x1F6A9; <span style="color:red">ልብ ይበሉ</red>
+
+አዲስ ሪፖዚተሪ ከማዘጋጀት ጋር የተያያዙ ሌሎች በርካታ አማራጮችም አሉ። GitHub አዲሱን ሪፖዚተሪ ከLICENSE፣ ከREADME ፋይልና ከሌሎች ነገሮች ጋር ሊያስጀምረው ይችላል። **ሆኖም እኛ የGit ሪፖዚተሪ (በኮምፒውተራችን የፋይል ሥርዓት ላይ) አስቀድሞ ስላለን፣ GitHub አዲሱን ሪፖዚተሪ ምንም ነገር አስገብቶ እንዲያስጀምረው አንፈልግም።** ወደፊት እንደምናየው፣ በGitHub ላይ በባዶ ሪፖዚተሪ መጀመር አካባቢያዊ (local) ሪፖዚተሪያችንን ወደ GitHub ድረ ገጽ ለመቅዳት ያቀልልናል።
+
+በGitHub ላይ ባዶ ሪፖዚተሪ ሲፈጥሩ፣ ቀጥሎ ምን ማድረግ እንዳለብዎ የሚገልጹ መመሪያዎችን ያያሉ፤ ይኸውም **«push an existing repository from the command line»** (ነባር ሪፖዚተሪን ከትዕዛዝ መስመር ወደ GitHub መግፋት) የሚለው ነው። እኛም እነዚያኑ መመሪያዎች ከዚህ በታች አቅርበናል።
+
+<<<SEG c4 markdown>>>
+<!-- EN
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+**To start, let's call `git status`, which is always helpful before we do something important in Git.**
+
+```sh
+git status
+```
+
+We should see:
+
+    On branch main
+    nothing to commit, working tree clean
+
+**To associate our local Git repository with the remote Github repository we just created, we use the `git remote` command at the command line.** Our Github repository is "remote" because it is not on our local computer.
+
+```sh
+git remote add origin git@github.com:username/h2o.git
+```
+
+Where `username` is your Github username. This tells Git (on our computer) that another copy of the repository exists on Github. By convention, we call the remote Github repository `origin`, because we'll probably treat the Github copy as the authoritative version.
+
+**Now, we're ready to copy our changes ("changesets" or "commits") to Github.**
+
+```sh
+git push origin main
+```
+
+(This assumes that we're working on a branch called `main`.)
+
+**That's all it takes!** If you refresh the page for your new repository, you should see a file tree with the same contents as your local repository. The URL for your Github repository will have the form:
+
+    https://github.com/username/h2o
+
+Where `username` is your Github username.
+-->
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+**ለመጀመር `git status`ን እንጥራ፤ በGit አንድ አስፈላጊ ነገር ከማድረጋችን በፊት ይህን ትዕዛዝ መጥራት ሁልጊዜም ጠቃሚ ነው።**
+
+```sh
+git status
+```
+
+የሚከተለውን ማየት አለብን፦
+
+    On branch main
+    nothing to commit, working tree clean
+
+**አካባቢያዊ የGit ሪፖዚተሪያችንን አሁን ከፈጠርነው የርቀት (remote) GitHub ሪፖዚተሪ ጋር ለማገናኘት፣ በትዕዛዝ መስመር (command line) ላይ የ`git remote` ትዕዛዝን እንጠቀማለን።** የGitHub ሪፖዚተሪያችን «የርቀት» የተባለው በራሳችን ኮምፒውተር ላይ ስለሌለ ነው።
+
+```sh
+git remote add origin git@github.com:username/h2o.git
+```
+
+እዚህ ላይ `username` የእርስዎ የGitHub የተጠቃሚ ስም ነው። ይህ ትዕዛዝ ሌላ የሪፖዚተሪው ቅጂ በGitHub ላይ እንዳለ (በኮምፒውተራችን ላይ ላለው) Git ይነግረዋል። በተለመደው አሠራር የርቀቱን የGitHub ሪፖዚተሪ `origin` ብለን እንጠራዋለን፤ ምክንያቱም የGitHub ቅጂውን እንደ ዋናውና ተዓማኒው ስሪት የመቁጠር ዕድላችን ሰፊ ነው።
+
+**አሁን ለውጦቻችንን («changesets» ወይም «commits») ወደ GitHub ለመቅዳት ዝግጁ ነን።**
+
+```sh
+git push origin main
+```
+
+(ይህ የምንሠራው `main` በተባለ ቅርንጫፍ (branch) ላይ እንደሆነ ታሳቢ ያደርጋል።)
+
+**የሚያስፈልገው ይኸው ብቻ ነው!** የአዲሱን ሪፖዚተሪዎን ገጽ ካደሱት (refresh)፣ ከአካባቢያዊ ሪፖዚተሪዎ ጋር ተመሳሳይ ይዘት ያለው የፋይል ዛፍ (file tree) ማየት አለብዎት። የGitHub ሪፖዚተሪዎ URL የሚከተለውን ቅርጽ ይይዛል፦
+
+    https://github.com/username/h2o
+
+እዚህ ላይ `username` የእርስዎ የGitHub የተጠቃሚ ስም ነው።
+
+<<<SEG c5 markdown>>>
+<!-- EN
+### Checking the status of remote repositories
+
+At any time, we can verify which remote repositories we are linked to by using the command:
+
+```sh
+git remote -v
+```
+
+You should see something like:
+
+    origin	git@github.com:username/h2o.git (fetch)
+    origin	git@github.com:username/h2o.git (push)
+-->
+### የርቀት ሪፖዚተሪዎችን ሁኔታ መፈተሽ
+
+ከየትኞቹ የርቀት ሪፖዚተሪዎች ጋር እንደተገናኘን በማንኛውም ጊዜ በሚከተለው ትዕዛዝ ማረጋገጥ እንችላለን፦
+
+```sh
+git remote -v
+```
+
+የሚከተለውን የሚመስል ነገር ማየት አለብዎት፦
+
+    origin	git@github.com:username/h2o.git (fetch)
+    origin	git@github.com:username/h2o.git (push)
+
+<<<SEG c6 markdown>>>
+<!-- EN
+### Updating a repository on Github
+
+One of the advantages to having a copy of our code on Github, in addition to being a good place for publishing our code, is that our work is automatically backed up on another machine (i.e., Github's web servers). 
+
+As we continue to work on our project, we want to occasionally synchronize our local repository with the remote Github repository. This will ensure our work is backed-up and also allow us to benefit from other features of Git and Github, including the ability to undo changes, accept contributions from others, and work across multiple branches.
+
+**Let's make a simple change to our code.** For example, you might add a comment to help someone understand what your code does, around Line 30 in the file `step01_IMERG-Final_monthly_precipitation.py`:
+
+```python
+# Will download the data using earthaccess only if "true" is provided as
+#   an argument
+if len(sys.argv) > 1:
+    download = (sys.argv[1].lower() == 'true')
+```
+
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+After you've saved the changes to this file, let's call `git status` again. You should see something like:
+
+
+    On branch main
+    Changes not staged for commit:
+      (use "git add <file>..." to update what will be committed)
+      (use "git restore <file>..." to discard changes in working directory)
+    	modified:   scripts/step01_IMERG-Final_monthly_precipitation.py
+    
+    no changes added to commit (use "git add" and/or "git commit -a")
+
+We can also see the specific changes that we just made by calling `git diff` on the command line.
+
+```sh
+git diff
+```
+
+    diff --git a/scripts/step01_IMERG-Final_monthly_precipitation.py b/scripts/step01_IMERG-Final_monthly_precipitation.py
+    index 8d57d26..6aca1d2 100644
+    --- a/scripts/step01_IMERG-Final_monthly_precipitation.py
+    +++ b/scripts/step01_IMERG-Final_monthly_precipitation.py
+    @@ -28,6 +28,8 @@ def main(download = False):
+         auth = earthaccess.login()
+         basin = geopandas.read_file(BASIN_FILE)
+     
+    +    # Will download the data using earthaccess only if "true" is provided as
+    +    #   an argument
+         if len(sys.argv) > 1:
+             download = (sys.argv[1].lower() == 'true')
+
+Here, Git is showing us specifically where we changed the file, for every file that has been changed since the last commit. It's a great tool for checking your work before committing changes to the repository.
+
+These changes look good, so we're ready to commit them. **Even if the file is already tracked in our repository, adding *changes* to the files is the same as adding a new file:**
+
+```sh
+git add scripts/step01_IMERG-Final_monthly_precipitation.py
+```
+
+Now, if we call `git status` once again:
+
+    On branch main
+    Changes to be committed:
+      (use "git restore --staged <file>..." to unstage)
+    	modified:   scripts/step01_IMERG-Final_monthly_precipitation.py
+
+We can see that the changes we made to `step01_IMERG-Final_monthly_precipitation.py` are tracked by Git and ready to be committed to the long-term record of this repository. Recall that the next step here is to:
+
+```sh
+git commit -m "Added comment to step 1 script, clarifying command-line arguments"
+```
+
+So far, we've done all this before. The final step to get our changes copied to the remote Github repository is:
+
+```sh
+git push origin main
+```
+
+Again, the `push` command here is taking all the changesets (commits) from our local repository and copying them over to the remote repository.
+
+**Take another look at your Github repository to see how it's changed.** [Here's a live example of this same change from our demo repository.](https://github.com/OpenClimateScience/demo-M3-project/commit/2abca9d5b06110ff79d8ba90ed00d4d971488902)
+-->
+### በGitHub ላይ ያለን ሪፖዚተሪ ማዘመን
+
+የኮዳችንን ቅጂ በGitHub ላይ ማስቀመጥ፣ ኮዳችንን ለማሳተም ጥሩ ቦታ ከመሆኑ በተጨማሪ ሌላም ጥቅም አለው፤ ሥራችን በሌላ ማሽን (ማለትም በGitHub የድረ ገጽ ሰርቨሮች) ላይ በራሱ ጊዜ ምትኬ (backup) ይያዝለታል።
+
+በፕሮጀክታችን ላይ መሥራታችንን ስንቀጥል፣ አካባቢያዊ ሪፖዚተሪያችንን ከርቀቱ የGitHub ሪፖዚተሪ ጋር አልፎ አልፎ ማመሳሰል እንፈልጋለን። ይህም ሥራችን ምትኬ መያዙን ያረጋግጣል፤ በተጨማሪም ለውጦችን የመቀልበስ፣ ከሌሎች የሚመጡ አስተዋጽኦዎችን የመቀበል እና በበርካታ ቅርንጫፎች (branches) ላይ የመሥራት ችሎታን ጨምሮ ከሌሎች የGit እና የGitHub ገጽታዎች ተጠቃሚ እንድንሆን ያስችለናል።
+
+**በኮዳችን ላይ ቀላል ለውጥ እናድርግ።** ለምሳሌ፣ ኮድዎ ምን እንደሚሠራ ሌሎች እንዲረዱ የሚያግዝ አስተያየት (comment) በ`step01_IMERG-Final_monthly_precipitation.py` ፋይል ውስጥ በመስመር 30 አካባቢ ማከል ይችላሉ፦
+
+```python
+# Will download the data using earthaccess only if "true" is provided as
+#   an argument
+if len(sys.argv) > 1:
+    download = (sys.argv[1].lower() == 'true')
+```
+
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+በዚህ ፋይል ላይ ያደረጉትን ለውጥ ካስቀመጡ በኋላ፣ `git status`ን እንደገና እንጥራ። የሚከተለውን የሚመስል ነገር ማየት አለብዎት፦
+
+
+    On branch main
+    Changes not staged for commit:
+      (use "git add <file>..." to update what will be committed)
+      (use "git restore <file>..." to discard changes in working directory)
+    	modified:   scripts/step01_IMERG-Final_monthly_precipitation.py
+    
+    no changes added to commit (use "git add" and/or "git commit -a")
+
+አሁን ያደረግናቸውን ለውጦች በዝርዝር ለማየት በትዕዛዝ መስመር ላይ `git diff`ን መጥራትም እንችላለን።
+
+```sh
+git diff
+```
+
+    diff --git a/scripts/step01_IMERG-Final_monthly_precipitation.py b/scripts/step01_IMERG-Final_monthly_precipitation.py
+    index 8d57d26..6aca1d2 100644
+    --- a/scripts/step01_IMERG-Final_monthly_precipitation.py
+    +++ b/scripts/step01_IMERG-Final_monthly_precipitation.py
+    @@ -28,6 +28,8 @@ def main(download = False):
+         auth = earthaccess.login()
+         basin = geopandas.read_file(BASIN_FILE)
+     
+    +    # Will download the data using earthaccess only if "true" is provided as
+    +    #   an argument
+         if len(sys.argv) > 1:
+             download = (sys.argv[1].lower() == 'true')
+
+እዚህ ላይ Git ካለፈው ኮሚት (commit) ወዲህ ለተለወጠ እያንዳንዱ ፋይል፣ ፋይሉን በትክክል የት ቦታ ላይ እንደቀየርነው ያሳየናል። ይህ ለውጦችን ወደ ሪፖዚተሪው ኮሚት ከማድረግዎ በፊት ሥራዎን ለመፈተሽ በጣም ጥሩ መሣሪያ ነው።
+
+እነዚህ ለውጦች ጥሩ ይመስላሉ፤ ስለዚህ ኮሚት ለማድረግ ዝግጁ ነን። **ፋይሉ በሪፖዚተሪያችን ውስጥ አስቀድሞ ክትትል የሚደረግበት (tracked) ቢሆንም እንኳ፣ በፋይሎቹ ላይ የተደረጉ *ለውጦችን* ማከል አዲስ ፋይል ከማከል ጋር አንድ ነው፦**
+
+```sh
+git add scripts/step01_IMERG-Final_monthly_precipitation.py
+```
+
+አሁን `git status`ን አንድ ጊዜ እንደገና ብንጠራ፦
+
+    On branch main
+    Changes to be committed:
+      (use "git restore --staged <file>..." to unstage)
+    	modified:   scripts/step01_IMERG-Final_monthly_precipitation.py
+
+በ`step01_IMERG-Final_monthly_precipitation.py` ላይ ያደረግናቸው ለውጦች በGit ክትትል እየተደረገባቸው መሆኑንና በዚህ ሪፖዚተሪ የረጅም ጊዜ መዝገብ ውስጥ ኮሚት ለመደረግ ዝግጁ መሆናቸውን ማየት እንችላለን። ቀጣዩ ደረጃ የሚከተለው መሆኑን ያስታውሱ፦
+
+```sh
+git commit -m "Added comment to step 1 script, clarifying command-line arguments"
+```
+
+እስከዚህ ያለውን ሁሉ ከዚህ በፊትም ሠርተነዋል። ለውጦቻችንን ወደ ርቀቱ የGitHub ሪፖዚተሪ ለመቅዳት የመጨረሻው ደረጃ የሚከተለው ነው፦
+
+```sh
+git push origin main
+```
+
+በድጋሚ ለማስታወስ፣ እዚህ ላይ የ`push` ትዕዛዝ ሁሉንም የለውጥ ስብስቦች (ኮሚቶች) ከአካባቢያዊ ሪፖዚተሪያችን ወስዶ ወደ ርቀቱ ሪፖዚተሪ ይቀዳቸዋል።
+
+**የGitHub ሪፖዚተሪዎ እንዴት እንደተለወጠ ለማየት እንደገና ይመልከቱት።** [ከማሳያ ሪፖዚተሪያችን የተወሰደ የዚሁ ለውጥ ቀጥታ ምሳሌ እዚህ አለ።](https://github.com/OpenClimateScience/demo-M3-project/commit/2abca9d5b06110ff79d8ba90ed00d4d971488902)
+
+<<<SEG c7 markdown>>>
+<!-- EN
+---
+
+## Best practices for publishing a reproducible scientific workflow
+
+#### &#x1F6A9; <span style="color:red">Pay Attention</red>
+
+For the rest of this lesson, we'll be referencing [this demonstration project on Github.](https://github.com/OpenClimateScience/demo-M3-project)
+-->
+---
+
+## ሊደገም የሚችል ሳይንሳዊ የሥራ ሂደትን ለማሳተም ተመራጭ አሠራሮች
+
+#### &#x1F6A9; <span style="color:red">ልብ ይበሉ</red>
+
+በቀሪው የዚህ ትምህርት ክፍል [በGitHub ላይ የሚገኘውን ይህን የማሳያ ፕሮጀክት](https://github.com/OpenClimateScience/demo-M3-project) እንደ ማጣቀሻ እንጠቀማለን።
+
+<<<SEG c8 markdown>>>
+<!-- EN
+**What are the required contents of a reproducible scientific project when we publish a repository?**
+
+The [Journal of Open Source Software (JOSS)](https://joss.theoj.org/), being one of the few journals that actually publishes reproducible scientific code, provides [a detailed list of what you expect to provide](https://joss.readthedocs.io/en/latest/paper.html#what-should-my-paper-contain) so that others can use your research code. Here, we'll discuss just the essentials.
+-->
+**አንድን ሪፖዚተሪ ስናሳትም፣ ሊደገም የሚችል ሳይንሳዊ ፕሮጀክት ሊይዛቸው የሚገቡ ይዘቶች ምንድን ናቸው?**
+
+ሊደገም የሚችል ሳይንሳዊ ኮድን በትክክል ከሚያሳትሙ ጥቂት መጽሔቶች አንዱ የሆነው [Journal of Open Source Software (JOSS)](https://joss.theoj.org/)፣ ሌሎች የምርምር ኮድዎን መጠቀም እንዲችሉ [እርስዎ ሊያቀርቡ የሚጠበቅብዎትን ነገሮች ዝርዝር](https://joss.readthedocs.io/en/latest/paper.html#what-should-my-paper-contain) ያቀርባል። እዚህ ላይ ዋና ዋናዎቹን ብቻ እንመለከታለን።
+
+<<<SEG c9 markdown>>>
+<!-- EN
+### The README file
+
+[&#x1F449; See the example here.](https://github.com/OpenClimateScience/demo-M3-project/blob/main/README.md)
+
+You should include a `README` file in your project root (i.e., the top folder of the repository) that describes:
+
+- The purpose of the research code you're publishing
+- How to install the software, including any software dependencies (e.g., Python libraries) that are required to run it
+- A minimal example of how the software could be used
+
+Note that in [our example](https://github.com/OpenClimateScience/demo-M3-project/blob/main/README.md), we provided the `pip` command that would be needed to install the dependencies. `pip` allows a user to specify a `REQUIREMENTS` file, which is a plain text file that lists the Python software dependencies, including the specific version of each required package. [See the example `REQUIREMENTS` file here.](https://github.com/OpenClimateScience/demo-M3-project/blob/main/REQUIREMENTS)
+
+In addition to this essential information, a mature scientific software project should also include:
+
+- Information on how to run tests, to verify that the software was installed correctly
+- A link to the software's documentation
+-->
+### የREADME ፋይል
+
+[&#x1F449; ምሳሌውን እዚህ ይመልከቱ።](https://github.com/OpenClimateScience/demo-M3-project/blob/main/README.md)
+
+በፕሮጀክትዎ ሥር (root)፣ ማለትም በሪፖዚተሪው ከፍተኛ ፎልደር ውስጥ፣ የሚከተሉትን የሚገልጽ የ`README` ፋይል ማካተት አለብዎት፦
+
+- የሚያሳትሙት የምርምር ኮድ ዓላማ
+- ሶፍትዌሩን እንዴት መጫን እንደሚቻል፣ እንዲሁም ሶፍትዌሩን ለማስኬድ የሚያስፈልጉ ጥገኛ ሶፍትዌሮች (dependencies) (ለምሳሌ የPython ላይብረሪዎች)
+- ሶፍትዌሩ እንዴት ጥቅም ላይ ሊውል እንደሚችል የሚያሳይ አጭር ምሳሌ
+
+[በምሳሌያችን](https://github.com/OpenClimateScience/demo-M3-project/blob/main/README.md) ውስጥ ጥገኛ ሶፍትዌሮቹን ለመጫን የሚያስፈልገውን የ`pip` ትዕዛዝ እንዳቀረብን ልብ ይበሉ። `pip` ተጠቃሚው የ`REQUIREMENTS` ፋይል እንዲጠቀም ያስችላል፤ ይህ ፋይል የPython ጥገኛ ሶፍትዌሮችን፣ የእያንዳንዱን አስፈላጊ ፓኬጅ የተወሰነ ስሪት ጭምር፣ የሚዘረዝር ተራ የጽሑፍ ፋይል ነው። [የ`REQUIREMENTS` ፋይል ምሳሌውን እዚህ ይመልከቱ።](https://github.com/OpenClimateScience/demo-M3-project/blob/main/REQUIREMENTS)
+
+ከዚህ መሠረታዊ መረጃ በተጨማሪ፣ የበሰለ ሳይንሳዊ የሶፍትዌር ፕሮጀክት የሚከተሉትንም ማካተት አለበት፦
+
+- ሶፍትዌሩ በትክክል መጫኑን ለማረጋገጥ ሙከራዎችን (tests) እንዴት ማስኬድ እንደሚቻል የሚገልጽ መረጃ
+- ወደ ሶፍትዌሩ ሰነድ (documentation) የሚወስድ ሊንክ
+
+<<<SEG c10 markdown>>>
+<!-- EN
+### The LICENSE
+
+[&#x1F449; See the example here.](https://github.com/OpenClimateScience/demo-M3-project/blob/main/LICENSE)
+
+You should also include a software license, ideally in a plain text file called `LICENSE`. There are several considerations that go into choosing a software license, but the most commonly used licenses are described at this helpful website:
+
+[&#x1F449; https://choosealicense.com/](https://choosealicense.com/)
+-->
+### የሶፍትዌር ፈቃዱ (LICENSE)
+
+[&#x1F449; ምሳሌውን እዚህ ይመልከቱ።](https://github.com/OpenClimateScience/demo-M3-project/blob/main/LICENSE)
+
+በተጨማሪም የሶፍትዌር ፈቃድ (license) ማካተት አለብዎት፤ ፈቃዱ `LICENSE` በተባለ ተራ የጽሑፍ ፋይል ውስጥ ቢሆን ይመረጣል። የሶፍትዌር ፈቃድን ለመምረጥ ከግምት ውስጥ የሚገቡ በርካታ ጉዳዮች አሉ፤ ሆኖም በብዛት ጥቅም ላይ የሚውሉት ፈቃዶች በሚከተለው ጠቃሚ ድረ ገጽ ላይ ተገልጸዋል፦
+
+[&#x1F449; https://choosealicense.com/](https://choosealicense.com/)
+
+<<<SEG c11 markdown>>>
+<!-- EN
+---
+
+## Reproducible research code
+
+Finally, in this minimal example, we have the research code itself. We opted to put it in a folder called `scripts` because our entire project currently consists of three (3) separate Python scripts that simply need to be executed in the correct order.
+
+Despite the simplicity of this example, there are some key features of our research code that will help someone to run our code.
+-->
+---
+
+## ሊደገም የሚችል የምርምር ኮድ
+
+በመጨረሻም፣ በዚህ አነስተኛ ምሳሌ ውስጥ የምርምር ኮዱ ራሱ ይገኛል። ኮዱን `scripts` በተባለ ፎልደር ውስጥ ለማስቀመጥ የመረጥነው፣ መላው ፕሮጀክታችን በአሁኑ ጊዜ በትክክለኛው ቅደም ተከተል መሮጥ ብቻ የሚያስፈልጋቸውን ሦስት (3) የተለያዩ የPython ስክሪፕቶች ብቻ የያዘ ስለሆነ ነው።
+
+ምንም እንኳ ይህ ምሳሌ ቀላል ቢሆንም፣ የምርምር ኮዳችን ሌላ ሰው በቀላሉ እንዲያስኬደው የሚያግዙ አንዳንድ ቁልፍ ገጽታዎች አሉት።
+
+<<<SEG c12 markdown>>>
+<!-- EN
+### Appropriate use of Python docstrings
+
+We used included a *docstring* at the top of each our Python scripts. For example, in `step01_IMERG-Final_monthly_precipitation.py`, the docstring describes the purpose of the script and how to run it:
+
+```
+'''
+Computes monthly precipitation data for a basin (represented in a Shapefile)
+based on IMERG-Final data. To execute this script:
+
+    python step01_IMERG-Final_monthly_precipitation.py true
+
+Where the argument "true" will cause the script to download the required data
+from NASA Earthdata Search.
+'''
+```
+-->
+### የPython docstring-ዎችን በአግባቡ መጠቀም
+
+በእያንዳንዱ የPython ስክሪፕታችን አናት ላይ *docstring* (የሰነድ ማብራሪያ ጽሑፍ) አካትተናል። ለምሳሌ፣ በ`step01_IMERG-Final_monthly_precipitation.py` ውስጥ ያለው docstring የስክሪፕቱን ዓላማና እንዴት ማስኬድ እንደሚቻል ይገልጻል፦
+
+```
+'''
+Computes monthly precipitation data for a basin (represented in a Shapefile)
+based on IMERG-Final data. To execute this script:
+
+    python step01_IMERG-Final_monthly_precipitation.py true
+
+Where the argument "true" will cause the script to download the required data
+from NASA Earthdata Search.
+'''
+```
+
+<<<SEG c13 markdown>>>
+<!-- EN
+### Global variables that are easy to find
+
+Also near the top of each script we have defined the global variables that point to input and output files. The user may want to change these details, so we put them towards the top of the script to make them easy to find. For example:
+
+```python
+CWD = pathlib.Path(__file__).parent.resolve() # Current working directory
+OUTPUT_FILE = CWD.parent.joinpath('processed/IMERG-Final_precip_monthly_2014-2023.nc')
+BASIN_FILE = CWD.parent.joinpath('data/shp/YellowstoneRiver_drainage_WSG84.shp')
+```
+
+Recall that the convention is to use all capital letters for global variables so it is also easy to find where they are used.
+-->
+### በቀላሉ የሚገኙ ግሎባል ተለዋዋጮች
+
+እንዲሁም በእያንዳንዱ ስክሪፕት አናት አካባቢ፣ የግብዓትና የውጤት ፋይሎችን የሚጠቁሙ ግሎባል ተለዋዋጮችን (global variables) ገልጸናል። ተጠቃሚው እነዚህን ዝርዝሮች መቀየር ሊፈልግ ስለሚችል፣ በቀላሉ እንዲገኙ ወደ ስክሪፕቱ አናት አካባቢ አስቀምጠናቸዋል። ለምሳሌ፦
+
+```python
+CWD = pathlib.Path(__file__).parent.resolve() # Current working directory
+OUTPUT_FILE = CWD.parent.joinpath('processed/IMERG-Final_precip_monthly_2014-2023.nc')
+BASIN_FILE = CWD.parent.joinpath('data/shp/YellowstoneRiver_drainage_WSG84.shp')
+```
+
+ለግሎባል ተለዋዋጮች ሙሉ በሙሉ ትላልቅ (capital) ፊደላትን መጠቀም የተለመደ አሠራር መሆኑን ያስታውሱ፤ ይህም ተለዋዋጮቹ የት ቦታ ላይ ጥቅም ላይ እንደዋሉ በቀላሉ ለማግኘትም ይረዳል።
+
+<<<SEG c14 markdown>>>
+<!-- EN
+### Handling file paths on different file systems
+
+Our project's directory structure looks something like this:
+
+```
+demo-M3-project/
+|-- h2o/
+    |-- data/
+        |-- shp/
+    |-- processed/
+    |-- scripts/
+```
+
+The Python scripts are located in the `scripts` folder, within the `h2o` folder. But, ultimately, users choose where to put the `demo-M3-project` on their own file system and we can't predict where that might be.
+
+In each Python script, we used the `pathlib` library and the special, pre-defined `__file__` variable so that the script can be run on any user's file system, regardless of where they put the scripts. The following line defines a global variable `CWD` ("current working directory") that can be used to locate the *parent* of the `scripts` folder (the folder called `h2o`) on any user's file system:
+
+```python
+# Get the path to the "h2o" folder on any system
+CWD = pathlib.Path(__file__).parent.resolve()
+```
+
+Then, we're able to get the absolute file path to any file we're interested in, for example:
+
+```python
+BASIN_FILE = CWD.parent.joinpath('data/shp/YellowstoneRiver_drainage_WSG84.shp')
+```
+-->
+### በተለያዩ የፋይል ሥርዓቶች ላይ የፋይል መንገዶችን (paths) ማስተናገድ
+
+የፕሮጀክታችን የፎልደር አወቃቀር የሚከተለውን ይመስላል፦
+
+```
+demo-M3-project/
+|-- h2o/
+    |-- data/
+        |-- shp/
+    |-- processed/
+    |-- scripts/
+```
+
+የPython ስክሪፕቶቹ የሚገኙት በ`h2o` ፎልደር ውስጥ ባለው `scripts` ፎልደር ውስጥ ነው። ነገር ግን በመጨረሻ `demo-M3-project`ን በራሳቸው የፋይል ሥርዓት ላይ የት እንደሚያስቀምጡት የሚወስኑት ተጠቃሚዎቹ ናቸው፤ ይህንን ደግሞ አስቀድመን መገመት አንችልም።
+
+በእያንዳንዱ የPython ስክሪፕት ውስጥ የ`pathlib` ላይብረሪንና አስቀድሞ የተገለጸውን ልዩ ተለዋዋጭ `__file__`ን ተጠቅመናል፤ ይህም ተጠቃሚው ስክሪፕቶቹን የትም ቢያስቀምጣቸው፣ ስክሪፕቱ በማንኛውም ተጠቃሚ የፋይል ሥርዓት ላይ እንዲሠራ ያስችለዋል። የሚከተለው መስመር `CWD` («current working directory»፣ ማለትም አሁን እየሠራንበት ያለው ፎልደር) የተባለ ግሎባል ተለዋዋጭ ይገልጻል፤ ይህ ተለዋዋጭ በማንኛውም ተጠቃሚ የፋይል ሥርዓት ላይ የ`scripts` ፎልደርን *ወላጅ* ፎልደር (`h2o` የተባለውን ፎልደር) ለማግኘት ያገለግላል፦
+
+```python
+# Get the path to the "h2o" folder on any system
+CWD = pathlib.Path(__file__).parent.resolve()
+```
+
+ከዚያም ለምሳሌ የምንፈልገውን ማንኛውንም ፋይል ሙሉ (absolute) የፋይል መንገድ ማግኘት እንችላለን፦
+
+```python
+BASIN_FILE = CWD.parent.joinpath('data/shp/YellowstoneRiver_drainage_WSG84.shp')
+```
+
+<<<SEG c15 markdown>>>
+<!-- EN
+---
+
+## Summary
+
+If this was your first time publishing research code to Github, congratulations! While this project is just a simple demonstration, we've included the bare minimum requirements for someone else to run our research code.
+
+In the following modules of [this open-science curriculum,](https://openclimatescience.github.io/curriculum) we'll see more sophisticated ways of publishing research code that is reproducible and ready to use.
+
+## More resources
+
+- Want to learn more about Git and Github? Check out [the Software Carpentry lesson on Git here.](https://swcarpentry.github.io/git-novice/)
+-->
+---
+
+## ማጠቃለያ
+
+የምርምር ኮድን በGitHub ላይ ሲያሳትሙ ይህ የመጀመሪያዎ ከሆነ፣ እንኳን ደስ አለዎት! ይህ ፕሮጀክት ቀላል ማሳያ ብቻ ቢሆንም፣ ሌላ ሰው የምርምር ኮዳችንን እንዲያስኬድ የሚያስፈልጉትን አነስተኛ መሠረታዊ መስፈርቶች አካትተናል።
+
+በቀጣዮቹ [የዚህ የክፍት ሳይንስ ሥርዓተ ትምህርት](https://openclimatescience.github.io/curriculum) ሞጁሎች ውስጥ፣ ሊደገም የሚችልና ለአጠቃቀም ዝግጁ የሆነ የምርምር ኮድን የምናሳትምባቸውን ይበልጥ የተራቀቁ መንገዶች እንመለከታለን።
+
+## ተጨማሪ ምንጮች
+
+- ስለ Git እና GitHub የበለጠ መማር ይፈልጋሉ? [የSoftware Carpentryን የGit ትምህርት እዚህ ይመልከቱ።](https://swcarpentry.github.io/git-novice/)

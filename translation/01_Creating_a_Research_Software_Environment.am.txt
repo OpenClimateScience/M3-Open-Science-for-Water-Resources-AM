@@ -1,0 +1,337 @@
+<<<SEG c0 markdown>>>
+<!-- EN
+# M3.1 - Creating a Research Software Environment
+
+*Part of:* [**Open Science for Water Resources**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources)
+-->
+# M3.1 - የምርምር ሶፍትዌር አካባቢ መፍጠር
+
+*የሞጁሉ አካል፦* [**ክፍት ሳይንስ ለውሃ ሀብት**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources)
+
+<<<SEG c1 markdown>>>
+<!-- EN
+## Software versions and reproducibility
+-->
+## የሶፍትዌር ስሪቶች እና ሊደገም የመቻል ባሕርይ (reproducibility)
+
+<<<SEG c2 markdown>>>
+<!-- EN
+When research software is used in an analysis, the results of that analysis depend on the software used, including the specific version of that software. To create *reproducible* research using software, we need to clearly identify and communicate all of the software dependencies and their versions. This becomes complicated when we consider how our own software's behavior depends on (open-source) software that other people wrote. A Python program's results may also depend on the version of Python used! **How can we keep track of it all?**
+
+[In the previous lesson (link)](https://github.com/OpenClimateScience/M2-Computational-Climate-Science), we learned how to use the software `pip` to install and manage Python packages. Previously, when we used `pip`, we were installing Python packages to our user directory. The new packages were available to use every time we started Python. Our version of Python and all of the packages we have installed are collectively referred to as our Python *environment.* Every new Python project we start is able to access those same packages.
+
+**This sounds convenient, but there are some downsides.** To understand what can go wrong when several different Python projects use the same *environment,* let's imagine we are about to start a new Python project using code that someone else wrote, a module named `example.py`.
+
+`example.py` uses NumPy **version 1.26.0** to provide some convenient tools for an analysis you want to perform but, on your system, you have NumPy **version 2.0.0** installed.
+
+- `example.py` can only use **version 1.26.0** or earlier, because it uses NumPy's representation of infinity, `np.infty`, which was changed to `np.inf` in **version 2.0.0.** The developer of `example.py` would have to go through all of their code, replacing `np.infty` with `np.inf`, and they don't have the time or interest to do this right now.
+- On our system, we started a new project where we have to use NumPy **version 2.0.0** because that version added support for a new feature we need. To run `example.py`, we'd have to *downgrade* to **version 1.26.0** and then our new project wouldn't work!
+
+**This hypothetical illustrates the problems we can run into when we try to run different Python projects in the same environment.**
+-->
+የምርምር ሶፍትዌር በአንድ ትንተና ውስጥ ጥቅም ላይ ሲውል፣ የትንተናው ውጤት በተጠቀምንበት ሶፍትዌር ላይ፣ በተለይም በሶፍትዌሩ ትክክለኛ ስሪት (version) ላይ የተመሠረተ ይሆናል። ሶፍትዌርን ተጠቅመን *ሊደገም የሚችል* ምርምር ለመሥራት፣ ሁሉንም ጥገኛ ሶፍትዌሮች (dependencies) እና ስሪቶቻቸውን በግልጽ ለይተን ማሳወቅ አለብን። የራሳችን ሶፍትዌር አሠራር ሌሎች ሰዎች በጻፉት (ክፍት ምንጭ) ሶፍትዌር ላይ የተመሠረተ መሆኑን ስናስብ ደግሞ ጉዳዩ ይወሳሰባል። የአንድ Python ፕሮግራም ውጤት በተጠቀምንበት የPython ስሪት ላይም ሊመሠረት ይችላል! **ታዲያ ይህን ሁሉ እንዴት መከታተል እንችላለን?**
+
+[ባለፈው ትምህርት (ሊንክ)](https://github.com/OpenClimateScience/M2-Computational-Climate-Science)፣ Python ፓኬጆችን ለመጫንና ለማስተዳደር `pip` የተባለውን ሶፍትዌር እንዴት እንደምንጠቀም ተምረናል። ቀደም ሲል `pip`ን ስንጠቀም Python ፓኬጆችን የምንጭነው በተጠቃሚ ፎልደራችን (user directory) ውስጥ ነበር። አዲሶቹ ፓኬጆች Pythonን በከፈትን ቁጥር ለአገልግሎት ዝግጁ ነበሩ። የምንጠቀምበት የPython ስሪት እና የጫንናቸው ፓኬጆች በሙሉ በአንድነት የPython *የሶፍትዌር አካባቢያችን (environment)* ይባላሉ። የምንጀምረው እያንዳንዱ አዲስ የPython ፕሮጀክት እነዚሁኑ ፓኬጆች መጠቀም ይችላል።
+
+**ይህ ምቹ ቢመስልም አንዳንድ ጉዳቶች አሉት።** በርካታ የተለያዩ የPython ፕሮጀክቶች አንድን *የሶፍትዌር አካባቢ* በጋራ ሲጠቀሙ ምን ችግር ሊፈጠር እንደሚችል ለመረዳት፣ ሌላ ሰው የጻፈውን `example.py` የተባለ ሞጁል በመጠቀም አዲስ የPython ፕሮጀክት ልንጀምር ነው ብለን እናስብ።
+
+`example.py` ሊሠሩት ለሚፈልጉት ትንተና አንዳንድ ምቹ መሣሪያዎችን ለማቅረብ NumPy **ስሪት 1.26.0** ይጠቀማል፤ በእርስዎ ኮምፒውተር ላይ ግን የተጫነው NumPy **ስሪት 2.0.0** ነው።
+
+- `example.py` መሥራት የሚችለው በ**ስሪት 1.26.0** ወይም ከዚያ በፊት በነበሩ ስሪቶች ብቻ ነው፤ ምክንያቱም NumPy ወሰን የለሽ ቁጥርን (infinity) የሚወክልበትን `np.infty` ይጠቀማል፤ ይህ ደግሞ በ**ስሪት 2.0.0** ወደ `np.inf` ተቀይሯል። የ`example.py` አዘጋጅ ኮዳቸውን በሙሉ እያዩ `np.infty`ን በ`np.inf` መተካት ይኖርባቸዋል፤ ለዚህ ደግሞ አሁን ጊዜም ፍላጎትም የላቸውም።
+- በእኛ ኮምፒውተር ላይ ደግሞ NumPy **ስሪት 2.0.0** መጠቀም ያለብንን አዲስ ፕሮጀክት ጀምረናል፤ ምክንያቱም ያ ስሪት የሚያስፈልገንን አዲስ ተግባር (feature) አክሏል። `example.py`ን ለማስኬድ ወደ **ስሪት 1.26.0** *ዝቅ ማድረግ (downgrade)* ይኖርብናል፤ ያን ካደረግን ደግሞ አዲሱ ፕሮጀክታችን አይሠራም!
+
+**ይህ መላምታዊ ምሳሌ የተለያዩ የPython ፕሮጀክቶችን በአንድ የሶፍትዌር አካባቢ ውስጥ ለማስኬድ ስንሞክር የሚያጋጥሙንን ችግሮች ያሳያል።**
+
+<<<SEG c3 markdown>>>
+<!-- EN
+### Software versioning
+
+Before we discuss the solution to this problem, let's talk about what software version numbers mean.
+
+There are two commonly used ways to indicate a software's version.
+
+- **Calendar versioning,** where the version number reflects the date of the software's release, usually in `YYYY.MM` format.
+- **Semantic versioning,** where the version number represents *how different* the new software version is from a previous version.
+
+[**Semantic versioning** (link)](https://semver.org/#semantic-versioning-200) is the most common. In semantic versioning, a software's version number has three parts, separated by dots:
+
+```
+MAJOR.MINOR.PATCH
+```
+
+For example, NumPy uses semantic versioning when it releases software versions numbered **version 2.0.0** or **version 1.26.0.**
+
+- The first number, the `MAJOR` ("major") version number, is used to indicate changes to a software that will almost certainly break any software that depended on a previous major version. Recall our earlier example, where a change from `np.infty` to `np.inf` in NumPy version 2.0.0 would cause `example.py` to break. That's why NumPy's developer increased the major version number from 1 to 2.
+- The second number, the `MINOR` ("minor") version number, is used when new features are added in a *backwards-compatible* manner; i.e., in a way that won't break software that depends on it. In NumPy version 1.26.0, 26 is the minor version number.
+- The third number, the `PATCH` ("patch") version number, is used when we need to release a new version of the software to fix (or to "patch") a bug. The new version shouldn't break anything; in fact, it is released specifically to fix a problem with the previous version.
+-->
+### የሶፍትዌር ስሪት አሰጣጥ (versioning)
+
+የዚህን ችግር መፍትሔ ከማየታችን በፊት፣ የሶፍትዌር የስሪት ቁጥሮች ምን ማለት እንደሆኑ እንነጋገር።
+
+የሶፍትዌርን ስሪት ለማመልከት በብዛት የሚያገለግሉ ሁለት መንገዶች አሉ፦
+
+- **የቀን መቁጠሪያ ስሪት አሰጣጥ (calendar versioning)፦** የስሪት ቁጥሩ ሶፍትዌሩ የተለቀቀበትን ቀን ያሳያል፤ ብዙውን ጊዜ የሚጻፈው በ`YYYY.MM` ቅርጸት ነው።
+- **ትርጉማዊ ስሪት አሰጣጥ (semantic versioning)፦** የስሪት ቁጥሩ አዲሱ ስሪት ከቀድሞው ስሪት *ምን ያህል እንደሚለይ* ይወክላል።
+
+[**ትርጉማዊ ስሪት አሰጣጥ** (ሊንክ)](https://semver.org/#semantic-versioning-200) በብዛት የሚሠራበት ዘዴ ነው። በትርጉማዊ ስሪት አሰጣጥ የአንድ ሶፍትዌር የስሪት ቁጥር በነጥብ የተለያዩ ሦስት ክፍሎች አሉት፦
+
+```
+MAJOR.MINOR.PATCH
+```
+
+ለምሳሌ NumPy **ስሪት 2.0.0** ወይም **ስሪት 1.26.0** የሚል ቁጥር ያላቸውን ስሪቶች ሲለቅ የሚጠቀመው ትርጉማዊ ስሪት አሰጣጥን ነው።
+
+- የመጀመሪያው ቁጥር፣ ማለትም `MAJOR` («ዋና») የስሪት ቁጥር፣ በቀድሞው ዋና ስሪት ላይ የተመሠረተን ማንኛውንም ሶፍትዌር ከሞላ ጎደል በእርግጠኝነት የሚያበላሹ ለውጦችን ለማመልከት ያገለግላል። ቀደም ሲል ያየነውን ምሳሌ ያስታውሱ፤ በNumPy ስሪት 2.0.0 `np.infty` ወደ `np.inf` መቀየሩ `example.py` እንዲበላሽ ያደርጋል። የNumPy አዘጋጆች ዋናውን የስሪት ቁጥር ከ1 ወደ 2 ያሳደጉት በዚህ ምክንያት ነው።
+- ሁለተኛው ቁጥር፣ ማለትም `MINOR` («ንዑስ») የስሪት ቁጥር፣ አዳዲስ ተግባራት *ከቀደሙት ስሪቶች ጋር በሚጣጣም (backwards-compatible)* መንገድ ሲጨመሩ ያገለግላል፤ ይኸውም በሶፍትዌሩ ላይ የተመሠረቱ ሌሎች ሶፍትዌሮችን በማያበላሽ መንገድ ማለት ነው። በNumPy ስሪት 1.26.0 ውስጥ 26 ንዑስ የስሪት ቁጥሩ ነው።
+- ሦስተኛው ቁጥር፣ ማለትም `PATCH` («ጥገና») የስሪት ቁጥር፣ አንድን ስህተት (bug) ለማስተካከል (ወይም «ለመጠገን») አዲስ የሶፍትዌር ስሪት መልቀቅ ሲያስፈልገን ያገለግላል። አዲሱ ስሪት ምንም ነገር ማበላሸት የለበትም፤ እንዲያውም የሚለቀቀው በቀድሞው ስሪት ላይ የነበረን ችግር ለማስተካከል ተብሎ ነው።
+
+<<<SEG c4 markdown>>>
+<!-- EN
+### Python virtual environments
+
+**The solution to the problem with our NumPy versions is to create separate Python environments for different projects.** 
+
+`virtualenv` is a tool that we'll use for creating Python virtual environments. Using `virtualenv`, each of our projects can have a different Python installation, where different packages can be installed with different versions. We can even use different versions of Python itself in each environment.
+
+![](./assets/M3_venv.png)
+
+As depicted above, within each virtual environment, we can run Python code that depends on different versions of Python packages. If we were to import the `numpy` package, as above, and ask for the version of that package, we could confirm that we are running different versions of the same package in different environments.
+-->
+### የPython ምናባዊ አካባቢዎች (virtual environments)
+
+**የNumPy ስሪቶቻችንን ችግር የምንፈታው ለተለያዩ ፕሮጀክቶች የተለያዩ የPython አካባቢዎችን በመፍጠር ነው።**
+
+`virtualenv` የPython ምናባዊ አካባቢዎችን ለመፍጠር የምንጠቀምበት መሣሪያ ነው። `virtualenv`ን በመጠቀም እያንዳንዱ ፕሮጀክታችን የራሱ የሆነ የPython ጭነት (installation) ሊኖረው ይችላል፤ በዚህም የተለያዩ ፓኬጆችን በተለያዩ ስሪቶች መጫን ይቻላል። በእያንዳንዱ አካባቢ የተለያዩ የPython ስሪቶችን ጭምር መጠቀም እንችላለን።
+
+![](./assets/M3_venv.png)
+
+ከላይ በምስሉ እንደሚታየው፣ በእያንዳንዱ ምናባዊ አካባቢ ውስጥ በተለያዩ የPython ፓኬጅ ስሪቶች ላይ የተመሠረተ የPython ኮድ ማስኬድ እንችላለን። በምስሉ ላይ እንዳለው የ`numpy` ፓኬጅን አስገብተን (import) የፓኬጁን ስሪት ብንጠይቅ፣ በተለያዩ አካባቢዎች ውስጥ የአንድን ፓኬጅ የተለያዩ ስሪቶች እያስኬድን መሆኑን ማረጋገጥ እንችላለን።
+
+<<<SEG c5 markdown>>>
+<!-- EN
+### Creating a Python virtual environment
+
+To get started, let's use the command line, as we did in the previous lesson. The screenshot below is a helpful reminder of how to launch the command line.
+
+![](./assets/M2_Jupyter_terminal.png)
+
+#### &#x1F6A9; <span style="color:red">Pay Attention</red>
+
+Python virtual environments, using `virtualenv`, are stored on our file system in their own directories. You should generally have a single place on your file system where all the virtual environments are stored, such as in a sub-directory of your home folder. However, in Jupyter Notebook, we only have access to a limited part of the file system. 
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+So, for now, we'll just create our virtual environment in our project directory, inside the `venv` folder:
+
+```sh
+mkdir venv
+```
+
+**To create a new Python virtual environment, we just need to provide the file path to the folder where it should be created.** We should choose a short but informative name; today, we'll call our project `h2o` (for "water"):
+
+```sh
+virtualenv venv/h2o
+```
+-->
+### የPython ምናባዊ አካባቢ መፍጠር
+
+ለመጀመር፣ ባለፈው ትምህርት እንዳደረግነው የትዕዛዝ መስመሩን (command line) እንጠቀም። ከታች ያለው የስክሪን ምስል የትዕዛዝ መስመሩን እንዴት እንደሚከፍቱ ያስታውስዎታል።
+
+![](./assets/M2_Jupyter_terminal.png)
+
+#### &#x1F6A9; <span style="color:red">ልብ ይበሉ</red>
+
+`virtualenv`ን በመጠቀም የሚፈጠሩ የPython ምናባዊ አካባቢዎች በኮምፒውተራችን የፋይል ሥርዓት (file system) ውስጥ በየራሳቸው ፎልደር ይቀመጣሉ። በአጠቃላይ ሁሉም ምናባዊ አካባቢዎች የሚቀመጡበት አንድ ቦታ ቢኖርዎ ይመረጣል፤ ለምሳሌ በመነሻ ፎልደርዎ (home folder) ውስጥ ያለ ንዑስ ፎልደር። ይሁን እንጂ በJupyter Notebook ውስጥ ልንደርስበት የምንችለው የፋይል ሥርዓቱን የተወሰነ ክፍል ብቻ ነው።
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+ስለዚህ ለጊዜው ምናባዊ አካባቢያችንን የምንፈጥረው በፕሮጀክታችን ፎልደር ውስጥ፣ በ`venv` ፎልደር ውስጥ ነው፦
+
+```sh
+mkdir venv
+```
+
+**አዲስ የPython ምናባዊ አካባቢ ለመፍጠር የሚያስፈልገን አካባቢው የሚፈጠርበትን ፎልደር የፋይል መንገድ (path) መስጠት ብቻ ነው።** አጭር ግን ገላጭ የሆነ ስም መምረጥ አለብን፤ ዛሬ ፕሮጀክታችንን `h2o` («ውሃ» ለማለት) ብለን እንሰይመዋለን፦
+
+```sh
+virtualenv venv/h2o
+```
+
+<<<SEG c6 markdown>>>
+<!-- EN
+**To start working in a Python virtual environment, we need to activate it using a script that `virtualenv` provides inside the virtual environment's folder:**
+
+```sh
+source venv/h2o/bin/activate
+```
+
+**Note that, after we run this script, our command line looks different.** You should see that the name of our virtual environment is now shown at the beginning of the line. This might look something like:
+
+```sh
+(h2o) user@Computer$
+```
+
+The text `(h2o)` is a reminder that we are working inside a virtual environment. **To stop working in this environment, we can simply use the command:**
+
+```sh
+deactivate
+```
+-->
+**በአንድ የPython ምናባዊ አካባቢ ውስጥ መሥራት ለመጀመር፣ `virtualenv` በምናባዊ አካባቢው ፎልደር ውስጥ የሚያዘጋጀውን ስክሪፕት በመጠቀም አካባቢውን ማንቃት (activate) አለብን፦**
+
+```sh
+source venv/h2o/bin/activate
+```
+
+**ይህን ስክሪፕት ካስኬድን በኋላ የትዕዛዝ መስመራችን መልክ እንደሚለወጥ ልብ ይበሉ።** የምናባዊ አካባቢያችን ስም አሁን በመስመሩ መጀመሪያ ላይ ሲታይ ማየት አለብዎት። ይህም የሚከተለውን ሊመስል ይችላል፦
+
+```sh
+(h2o) user@Computer$
+```
+
+`(h2o)` የሚለው ጽሑፍ በምናባዊ አካባቢ ውስጥ እየሠራን መሆኑን ያስታውሰናል። **በዚህ አካባቢ ውስጥ መሥራት ለማቆም በቀላሉ የሚከተለውን ትዕዛዝ መጠቀም እንችላለን፦**
+
+```sh
+deactivate
+```
+
+<<<SEG c7 markdown>>>
+<!-- EN
+### Using `pip` in a Python virtual environment
+
+**We can install packages and manage package versions inside a virtual environment using `pip`, which works the same regardless of whether we are in an virtual environment or not.** 
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+For example, we can install a specific version of `numpy` by typing:
+
+```sh
+pip install numpy==1.26.0
+```
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+We can also remove packages from our environment using the `uninstall` command; for example:
+
+```sh
+pip uninstall numpy
+```
+
+**These changes are made only to the current virtual environment we're working in and will not affect other virtual environments nor affect the default Python installation in our user (or "home") directory.**
+-->
+### በPython ምናባዊ አካባቢ ውስጥ `pip`ን መጠቀም
+
+**በምናባዊ አካባቢ ውስጥ ፓኬጆችን ለመጫንና የፓኬጆችን ስሪቶች ለማስተዳደር `pip`ን መጠቀም እንችላለን፤ ይህ መሣሪያ በምናባዊ አካባቢ ውስጥ ብንሆንም ባንሆንም በተመሳሳይ መንገድ ይሠራል።**
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+ለምሳሌ፣ አንድን የተወሰነ የ`numpy` ስሪት ለመጫን የሚከተለውን እንጽፋለን፦
+
+```sh
+pip install numpy==1.26.0
+```
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+`uninstall` የሚለውን ትዕዛዝ በመጠቀም ፓኬጆችን ከአካባቢያችን ማስወገድም እንችላለን፤ ለምሳሌ፦
+
+```sh
+pip uninstall numpy
+```
+
+**እነዚህ ለውጦች የሚደረጉት አሁን እየሠራንበት ባለው ምናባዊ አካባቢ ላይ ብቻ ነው፤ ሌሎች ምናባዊ አካባቢዎችንም ሆነ በተጠቃሚ (ወይም «መነሻ») ፎልደራችን ውስጥ ያለውን ነባሪ የPython ጭነት አይነኩም።**
+
+<<<SEG c8 markdown>>>
+<!-- EN
+### Using Jupyter Notebook in a Python virtual environment
+
+Jupyter Notebook makes it possible to work with literate programming documents in a variety of programming languages, not just Python. When you open a Notebook, you can specify the **kernel** that should be used for running any code in that Notebook. The **kernel** is simply the computer program that executes code; it could be the Python intepereter or it could be an interpreter for another language, like R.
+
+**You can see the current kernel your Notebook is configured to use at the top-right of any Notebook:**
+
+![](./assets/M3_Jupyter_kernel.png)
+
+
+You may see a slightly different *kernel name;* here, "Python 3 (ipykernel)" is the name of our kernel. If you click on this name, you'll see a menu that allows you to change the kernel being used.
+
+**When we work in a virtual environment, Jupyter Notebook doesn't always know that it should be using the Python installation associated with that virtual environment.** This means that packages we install in the virtual environment might not be available in Jupyter Notebook.
+
+**How can we tell Jupyter Notebook to use the Python kernel associated with our virtual environment?** First, make sure you're virtual environment is still activated in the Terminal. We'll install a Python package called `ipykernel`, which will allow us to register a Python kernel with Jupyter Notebook:
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+```sh
+pip install ipykernel
+```
+
+Then, with Jupyter Notebook and `ipykernel` both installed in our virtual environment, we tell `ipykernel` to make the current Python kernel (the for our virtual environment) available as a kernel in Jupyter Notebook. In this example, we give it the name `OpenScience` so that we know it is associated with our open science project:
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; All Operating Systems
+
+```sh
+python -m ipykernel install --user --name=OpenScience
+```
+
+### Restarting Jupyter Notebook
+
+&#x1F449; **Now, restart Jupyter Notebook. Click on the kernel name at the top-right of the Notebook you want to work in, to "Start Preferred Kernel."**
+
+You should see the "OpenScience" kernel in the list of available kernels. Selecting that kernel will enable you to work with the Python packages that you installed in your virtual environment.
+
+#### &#x1F3AF; Best Practice
+
+**It's good practice to make sure the name of your virtual environment and your Jupyter kernel match.** That way, when you have multiple projects, it's clear which kernel is associated with the virtual environment you're working in.
+-->
+### በPython ምናባዊ አካባቢ ውስጥ Jupyter Notebookን መጠቀም
+
+Jupyter Notebook በPython ብቻ ሳይሆን በተለያዩ የፕሮግራሚንግ ቋንቋዎች ከተጻፉ ገላጭ ፕሮግራሚንግ (literate programming) ሰነዶች ጋር ለመሥራት ያስችላል። አንድን ኖትቡክ ሲከፍቱ፣ በዚያ ኖትቡክ ውስጥ ያለውን ኮድ ለማስኬድ የሚያገለግለውን **ከርነል (kernel)** መምረጥ ይችላሉ። **ከርነል** በቀላሉ ኮድን የሚያስኬድ የኮምፒውተር ፕሮግራም ነው፤ የPython ኢንተርፕሪተር (interpreter) ወይም እንደ R ላለ ሌላ ቋንቋ የሚያገለግል ኢንተርፕሪተር ሊሆን ይችላል።
+
+**ኖትቡክዎ እንዲጠቀምበት የተዋቀረውን የአሁኑን ከርነል በማንኛውም ኖትቡክ በላይኛው ቀኝ ጥግ ላይ ማየት ይችላሉ፦**
+
+![](./assets/M3_Jupyter_kernel.png)
+
+
+ትንሽ ለየት ያለ *የከርነል ስም* ሊያዩ ይችላሉ፤ እዚህ ላይ "Python 3 (ipykernel)" የከርነላችን ስም ነው። ይህን ስም ቢጫኑ፣ ጥቅም ላይ እየዋለ ያለውን ከርነል ለመቀየር የሚያስችል ዝርዝር (menu) ያያሉ።
+
+**በምናባዊ አካባቢ ውስጥ ስንሠራ፣ Jupyter Notebook ከዚያ ምናባዊ አካባቢ ጋር የተያያዘውን የPython ጭነት መጠቀም እንዳለበት ሁልጊዜ አያውቅም።** ይህ ማለት በምናባዊ አካባቢው ውስጥ የምንጭናቸው ፓኬጆች በJupyter Notebook ውስጥ ላይገኙ ይችላሉ ማለት ነው።
+
+**ታዲያ ከምናባዊ አካባቢያችን ጋር የተያያዘውን የPython ከርነል እንዲጠቀም Jupyter Notebookን እንዴት ልንነግረው እንችላለን?** በመጀመሪያ፣ ምናባዊ አካባቢዎ በተርሚናሉ ውስጥ አሁንም የነቃ መሆኑን ያረጋግጡ። ከዚያም የPython ከርነልን በJupyter Notebook ውስጥ ለማስመዝገብ የሚያስችለንን `ipykernel` የተባለ የPython ፓኬጅ እንጭናለን፦
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+```sh
+pip install ipykernel
+```
+
+ከዚያም Jupyter Notebook እና `ipykernel` ሁለቱም በምናባዊ አካባቢያችን ውስጥ ከተጫኑ በኋላ፣ የአሁኑን የPython ከርነል (የምናባዊ አካባቢያችንን ከርነል) በJupyter Notebook ውስጥ እንደ አንድ ከርነል እንዲያቀርብ ለ`ipykernel` እንነግረዋለን። በዚህ ምሳሌ ከክፍት ሳይንስ ፕሮጀክታችን ጋር የተያያዘ መሆኑን እንድናውቅ `OpenScience` የሚል ስም እንሰጠዋለን፦
+
+#### &#x1FA9F; &#x1F34E; &#x1F427; ለሁሉም ኦፐሬቲንግ ሲስተሞች
+
+```sh
+python -m ipykernel install --user --name=OpenScience
+```
+
+### Jupyter Notebookን እንደገና ማስጀመር
+
+&#x1F449; **አሁን Jupyter Notebookን እንደገና ያስጀምሩ። መሥራት በሚፈልጉበት ኖትቡክ በላይኛው ቀኝ ጥግ ያለውን የከርነል ስም ተጭነው "Start Preferred Kernel" («ተመራጩን ከርነል አስጀምር») የሚለውን ይምረጡ።**
+
+በሚገኙት ከርነሎች ዝርዝር ውስጥ "OpenScience" የተባለውን ከርነል ማየት አለብዎት። ያንን ከርነል መምረጥ በምናባዊ አካባቢዎ ውስጥ ከጫኗቸው የPython ፓኬጆች ጋር ለመሥራት ያስችልዎታል።
+
+#### &#x1F3AF; ምርጥ ተሞክሮ
+
+**የምናባዊ አካባቢዎ ስም እና የJupyter ከርነልዎ ስም አንድ ዓይነት እንዲሆኑ ማድረግ ጥሩ ልምድ ነው።** በዚህ መንገድ ብዙ ፕሮጀክቶች ሲኖሩዎት፣ የትኛው ከርነል እየሠሩበት ካለው ምናባዊ አካባቢ ጋር እንደሚያያዝ ግልጽ ይሆናል።
+
+<<<SEG c9 markdown>>>
+<!-- EN
+---
+
+### More resources
+
+- [Using Virtual Environments in Jupyter Notebook and Python](https://janakiev.com/blog/jupyter-virtual-envs/#add-virtual-environment-to-jupyter-notebook) - A blog post
+-->
+---
+
+### ተጨማሪ ምንጮች
+
+- [በJupyter Notebook እና በPython ውስጥ ምናባዊ አካባቢዎችን መጠቀም](https://janakiev.com/blog/jupyter-virtual-envs/#add-virtual-environment-to-jupyter-notebook) - የብሎግ ጽሑፍ

@@ -1,0 +1,443 @@
+<<<SEG c0 markdown>>>
+<!-- EN
+# M3.4 - Creating a Basin-Scale Water Budget
+
+*Part of:* [**Open Science for Water Resources**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources)
+-->
+# M3.4 - በተፋሰስ ደረጃ የውሃ ሚዛን ማዘጋጀት
+
+*የሞጁሉ አካል፦* [**ክፍት ሳይንስ ለውሃ ሀብት**](https://github.com/OpenClimateScience/M3-Open-Science-for-Water-Resources)
+
+<<<SEG c2 markdown>>>
+<!-- EN
+We wanted to compute a water budget for the Yellowstone River basin. So far, we've computed the inputs of the equation by calculating the monthly precipitation (P) rate.
+
+$$
+P = E + R + \Delta S
+$$
+
+Now, we need to compute the outputs side: the loss of water due to evapotranspiration (E) and runoff (R).
+
+## Download the data
+
+[&#x1F449; **The Shapfiles and the runoff data that we'll use in this lesson can be downloaded from this link.**](https://doi.org/10.5281/zenodo.16896169)
+-->
+ዓላማችን ለየሎውስቶን ወንዝ (Yellowstone River) ተፋሰስ የውሃ ሚዛን (water budget) ማስላት ነው። እስካሁን ወርሃዊውን የዝናብ (precipitation) መጠን (P) በማስላት የእኩልታውን የግብዓት ክፍል አግኝተናል።
+
+$$
+P = E + R + \Delta S
+$$
+
+አሁን ደግሞ የወጪውን ክፍል ማስላት ያስፈልገናል፤ ይኸውም በትነትና የዕፅዋት ትንፋሽ (evapotranspiration, E) እና በገጽ ፍሳሽ (runoff, R) አማካይነት ከተፋሰሱ የሚወጣውን ውሃ ነው።
+
+## መረጃውን ማውረድ
+
+[&#x1F449; **በዚህ ትምህርት የምንጠቀምባቸውን የShapefile ፋይሎችና የገጽ ፍሳሽ መረጃ ከዚህ ሊንክ ማውረድ ይችላሉ።**](https://doi.org/10.5281/zenodo.16896169)
+
+<<<SEG c3 markdown>>>
+<!-- EN
+--- 
+
+## Estimating evapotranspiration (ET) for our basin
+
+**We'll use [NASA's MODIS MOD16 terrestrial evapotranspiration (ET) product](https://dx.doi.org/10.5067/MODIS/MOD16A3GF.061) to estimate how much water has been evaporated or transpired.**
+
+The MODIS MOD16 product provides global estimates of ET. Because of its relatively high spatial resolution (500 m), MOD16 data are not provided as a single, global image. Instead, the data are provided as spatial tiles. [You can see a representation of the MODIS spatial grid system here.](https://modis-land.gsfc.nasa.gov/MODLAND_grid.html) Note that each tile is known by horizontal (h) and vertical (v) coordinates.
+
+So, we'll need to first figure out which tile contains our study area.
+
+**Let's open the basin Shapefile again so that we can get the [rectangular bounds (link)](https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.bounds.html) of our basin.**
+-->
+---
+
+## ለተፋሰሳችን የትነትና የዕፅዋት ትንፋሽ (ET) መጠንን መገመት
+
+**ምን ያህል ውሃ እንደተነነ ወይም በዕፅዋት ትንፋሽ (transpiration) እንደወጣ ለመገመት [የNASA MODIS MOD16 የየብስ ትነትና የዕፅዋት ትንፋሽ (ET) የመረጃ ውጤትን](https://dx.doi.org/10.5067/MODIS/MOD16A3GF.061) እንጠቀማለን።**
+
+የMODIS MOD16 የመረጃ ውጤት (product) ለመላው ዓለም የET ግምቶችን ያቀርባል። የቦታ ጥራቱ (spatial resolution) በአንጻራዊነት ከፍተኛ (500 m) ስለሆነ፣ የMOD16 መረጃ እንደ አንድ ዓለም አቀፍ ምስል ተደርጎ አይቀርብም። ይልቁንም መረጃው በቦታ ንጣፎች (tiles) ተከፋፍሎ ይቀርባል። [የMODIS የቦታ ፍርግርግ ሥርዓት ምን እንደሚመስል እዚህ ማየት ይችላሉ።](https://modis-land.gsfc.nasa.gov/MODLAND_grid.html) እያንዳንዱ ንጣፍ በአግድም (h) እና በቁመት (v) መጋጠሚያዎቹ እንደሚለይ ልብ ይበሉ።
+
+ስለዚህ በመጀመሪያ የጥናት ቦታችን የሚገኝበትን ንጣፍ መለየት ያስፈልገናል።
+
+**የተፋሰሳችንን [አራት ማዕዘናዊ ወሰኖች (ሊንክ)](https://geopandas.org/en/stable/docs/reference/api/geopandas.GeoSeries.bounds.html) ለማግኘት የተፋሰሱን Shapefile እንደገና እንክፈት።**
+
+<<<SEG c5.L1.C0 comment>>>
+<!-- EN
+# Provided in (min_X, min_Y, max_X, max_Y) order
+-->
+# በ(min_X, min_Y, max_X, max_Y) ቅደም ተከተል ይቀርባል
+
+<<<SEG c7 markdown>>>
+<!-- EN
+Now, we're ready to download the tiles that intersect our study area.
+
+- The `bounding_box` argument to `earthaccess.search_data()` allows us to provide a rectangular bounding box to use as a spatial filter. The argument to `bounding_box` must be a Python `tuple`.
+- We're downloading a specific version of the MOD16 product, `MOD16A3GF`, where `GF` stands for "gap-filled," an annually reprocessed product that provides the best accuracy for annual ET totals.
+- MOD16A3GF data come in annual time steps, so we want to filter our search to all data in the years 2014 through 2023.
+-->
+አሁን ከጥናት ቦታችን ጋር የሚደራረቡትን ንጣፎች ለማውረድ ዝግጁ ነን።
+
+- ለ`earthaccess.search_data()` የሚሰጠው `bounding_box` አርጉመንት (argument)፣ እንደ ቦታ ማጣሪያ የሚያገለግል አራት ማዕዘን የወሰን ሳጥን (bounding box) እንድንሰጥ ያስችለናል። ለ`bounding_box` የሚሰጠው እሴት የPython `tuple` መሆን አለበት።
+- የምናወርደው `MOD16A3GF` የተባለውን የተወሰነ የMOD16 የመረጃ ውጤት ስሪት ነው። እዚህ ላይ `GF` የሚያመለክተው «gap-filled» (ክፍተቶቹ የተሞሉ) የሚለውን ነው፤ ይህ ስሪት በየዓመቱ እንደገና የሚቀናበርና ለዓመታዊ የET ድምር ከፍተኛውን ትክክለኛነት የሚሰጥ ነው።
+- የMOD16A3GF መረጃ በዓመታዊ የጊዜ ደረጃዎች ይቀርባል፤ ስለዚህ ፍለጋችንን ከ2014 እስከ 2023 ባሉት ዓመታት ውስጥ ባለው መረጃ ሁሉ ላይ መገደብ እንፈልጋለን።
+
+<<<SEG c9 markdown>>>
+<!-- EN
+There are actually two tiles that intersect our study area. For simplicity, we'll ignore the very small part of our study area is located in a separate tile from the majority of our basin. Let's filter the results to just the MODIS tile we're interested in, based on its horizontal (h) and vertical (v) coordinates.
+-->
+በእርግጥ ከጥናት ቦታችን ጋር የሚደራረቡት ንጣፎች ሁለት ናቸው። ነገሩን ለማቅለል፣ ከአብዛኛው የተፋሰሱ ክፍል ተለይቶ በሌላ ንጣፍ ውስጥ የሚገኘውን በጣም ትንሽ የጥናት ቦታችንን ክፍል ችላ እንለዋለን። እስቲ ውጤቶቹን በአግድም (h) እና በቁመት (v) መጋጠሚያዎቹ መሠረት በማጣራት የምንፈልገውን የMODIS ንጣፍ ብቻ እናስቀር።
+
+<<<SEG c11 markdown>>>
+<!-- EN
+Then, let's download only the tiles we're interested in.
+
+#### &#x1F3AF; Best Practice
+
+Note that we've created a specific place for our MODIS MOD16 data: `data/MOD16A3`.
+-->
+ከዚያም የምንፈልጋቸውን ንጣፎች ብቻ እናውርድ።
+
+#### &#x1F3AF; ምርጥ ተሞክሮ
+
+ለMODIS MOD16 መረጃችን `data/MOD16A3` የሚባል የራሱ የሆነ ቦታ እንዳዘጋጀን ልብ ይበሉ።
+
+<<<SEG c13 markdown>>>
+<!-- EN
+### Installing a new Python package
+
+NASA data products are sometimes provided in scientific data formats that can be difficult to use. MOD16 is provided in the HDF4-EOS format, a special format for NASA spatial datasets. We can't open these data files using `xarray`, so we'll need to install a special library to do so.
+
+**The `py4eos` library makes it easier to open HDF4-EOS data files.** To install it, make sure you have activate the virtual environment for our project, then use `pip`:
+
+```sh
+pip install py4eos
+```
+-->
+### አዲስ የPython ፓኬጅ መጫን
+
+የNASA የመረጃ ውጤቶች አንዳንድ ጊዜ ለአጠቃቀም አስቸጋሪ በሆኑ ሳይንሳዊ የመረጃ ቅርጸቶች (formats) ይቀርባሉ። MOD16 የሚቀርበው HDF4-EOS በተባለ፣ ለNASA የቦታ መረጃ ስብስቦች በተዘጋጀ ልዩ ቅርጸት ነው። እነዚህን የመረጃ ፋይሎች በ`xarray` መክፈት ስለማንችል፣ ለዚሁ ሥራ የሚያገለግል ልዩ ላይብረሪ (library) መጫን ያስፈልገናል።
+
+**የ`py4eos` ላይብረሪ የHDF4-EOS የመረጃ ፋይሎችን መክፈት ያቀልላል።** ለመጫን በመጀመሪያ የፕሮጀክታችን ቨርቹዋል አካባቢ (virtual environment) መንቃቱን (activate) ያረጋግጡ፤ ከዚያም `pip`ን ይጠቀሙ፦
+
+```sh
+pip install py4eos
+```
+
+<<<SEG c14 markdown>>>
+<!-- EN
+Let's open just one of the MOD16 data granules to see how `py4eos` works.
+-->
+`py4eos` እንዴት እንደሚሠራ ለማየት ከMOD16 የመረጃ ግራኑሎች (granules) አንዱን ብቻ እንክፈት።
+
+<<<SEG c16 markdown>>>
+<!-- EN
+We can retrieve a dataset from an HDF4-EOS file using the `get()` method.
+-->
+`get()` የተባለውን ሜተድ (method) በመጠቀም ከHDF4-EOS ፋይል ውስጥ አንድን የመረጃ ስብስብ ማውጣት እንችላለን።
+
+<<<SEG c18 markdown>>>
+<!-- EN
+As with many scientific datasets, the data values are scaled so as to reduce the file size. That's the case for MOD16 data, too. The units of MOD16A3 data should be millimeters per year [mm year<sup>-1</sup>], equivalent to [kg m<sup>-2</sup> year<sup>-1</sup>], but the values above are much too large.
+
+We can tell `py4eos` to apply the **scale** and **offset** to the data required to obtain the true, geophysical values.
+-->
+እንደ ብዙዎቹ ሳይንሳዊ የመረጃ ስብስቦች ሁሉ፣ የፋይሉን መጠን ለመቀነስ ሲባል የመረጃው እሴቶች ተለውጠው (scaled) ተቀምጠዋል። የMOD16 መረጃም እንዲሁ ነው። የMOD16A3 መረጃ አሃድ ሚሊሜትር በዓመት [mm year<sup>-1</sup>] መሆን አለበት፤ ይህም ከ[kg m<sup>-2</sup> year<sup>-1</sup>] ጋር እኩል ነው። ሆኖም ከላይ የሚታዩት እሴቶች እጅግ በጣም ትልቅ ናቸው።
+
+እውነተኛውን ጂኦፊዚካዊ እሴት ለማግኘት የሚያስፈልጉትን **የማባዣ (scale)** እና **የማካካሻ (offset)** እሴቶች በመረጃው ላይ እንዲተገብር `py4eos`ን ማዘዝ እንችላለን።
+
+<<<SEG c20 markdown>>>
+<!-- EN
+And, instead of a NumPy array, we can ask `py4eos` to return a `rasterio` Dataset.
+-->
+እንዲሁም `py4eos` ከNumPy አሬይ (array) ይልቅ የ`rasterio` Dataset እንዲመልስልን መጠየቅ እንችላለን።
+
+<<<SEG c22 markdown>>>
+<!-- EN
+### Compiling an ET time series for our basin
+
+We wanted to get our ET data as a `rasterio` Dataset because we'd like to clip the ET data to the bounds of our basin.
+
+Let's first choose an appropriate **coordinate reference system (CRS)** for our analysis. The MODIS MOD16 ET data are represented by a Sinusoidal projection, which is difficult to visualize. Let's choose [the Albers Equal-Area CRS (link)](https://epsg.io/5070) for our analysis.
+-->
+### ለተፋሰሳችን የET የጊዜ ተከታታይ መረጃ ማጠናቀር
+
+የET መረጃችንን በ`rasterio` Dataset መልክ የፈለግነው፣ መረጃውን በተፋሰሳችን ወሰን ልክ መቁረጥ (clip) ስለምንፈልግ ነው።
+
+በመጀመሪያ ለትንታኔያችን ተስማሚ የሆነ **የመጋጠሚያ ማጣቀሻ ሥርዓት (coordinate reference system, CRS)** እንምረጥ። የMODIS MOD16 ET መረጃ በSinusoidal ፕሮጀክሽን (projection) የተወከለ ነው፤ ይህ ደግሞ በምስል ለማሳየት አስቸጋሪ ነው። ስለዚህ ለትንታኔያችን [የAlbers Equal-Area CRSን (ሊንክ)](https://epsg.io/5070) እንምረጥ።
+
+<<<SEG c23.L1.C0 comment>>>
+<!-- EN
+# Project our basin data to the new CRS
+-->
+# የተፋሰሳችንን መረጃ ወደ አዲሱ CRS መቀየር
+
+<<<SEG c24 markdown>>>
+<!-- EN
+**We want to calculate the total ET of our basin for each year, so we'll need to work with all the yearly ET files we've downloaded.**
+-->
+**ለእያንዳንዱ ዓመት የተፋሰሳችንን ጠቅላላ ET ማስላት ስለምንፈልግ፣ ያወረድናቸውን ዓመታዊ የET ፋይሎች በሙሉ መጠቀም ያስፈልገናል።**
+
+<<<SEG c25.L1.C0 comment>>>
+<!-- EN
+# Get a list of the *.hdf files we downloaded
+-->
+# ያወረድናቸውን የ*.hdf ፋይሎች ዝርዝር ማግኘት
+
+<<<SEG c26 markdown>>>
+<!-- EN
+We'll need to project each MOD16 ET image to the new CRS before clipping it to our basin. Because `rasterio` can't work with HDF4 or HDF4-EOS files, we'll need to convert each MOD16 ET image to a GeoTIFF file, first. **Let's put the processed GeoTIFF files in a new folder, named `processed`.**
+-->
+እያንዳንዱን የMOD16 ET ምስል በተፋሰሳችን ልክ ከመቁረጣችን በፊት ወደ አዲሱ CRS መቀየር ያስፈልገናል። `rasterio` ከHDF4 ወይም ከHDF4-EOS ፋይሎች ጋር መሥራት ስለማይችል፣ በቅድሚያ እያንዳንዱን የMOD16 ET ምስል ወደ GeoTIFF ፋይል መለወጥ አለብን። **የተቀናበሩትን የGeoTIFF ፋይሎች `processed` በተባለ አዲስ ፎልደር ውስጥ እናስቀምጥ።**
+
+<<<SEG c27.L4.C4 comment>>>
+<!-- EN
+# Extract the year from the filename
+-->
+# ዓመቱን ከፋይሉ ስም (filename) ማውጣት
+
+<<<SEG c27.L7.C4 comment>>>
+<!-- EN
+# Read in the MODIS MOD16 data
+-->
+# የMODIS MOD16 መረጃውን ማንበብ
+
+<<<SEG c27.L10.C4 comment>>>
+<!-- EN
+# Create a rasterio Dataset for this raster; also write out a GeoTIFF file
+-->
+# ለዚህ ራስተር የrasterio Dataset መፍጠር፤ የGeoTIFF ፋይልም መጻፍ
+
+<<<SEG c27.L16.C4 comment>>>
+<!-- EN
+# Save the output GeoTIFF filename
+-->
+# የውጤቱን የGeoTIFF ፋይል ስም መመዝገብ
+
+<<<SEG c28 markdown>>>
+<!-- EN
+#### &#x1F3AF; Best Practice
+
+Note that we stored the output GeoTIFF files in a new folder, `processed`. We wouldn't want to confuse these files with our raw data!
+-->
+#### &#x1F3AF; ምርጥ ተሞክሮ
+
+የውጤት GeoTIFF ፋይሎቹን `processed` በተባለ አዲስ ፎልደር ውስጥ እንዳስቀመጥን ልብ ይበሉ። እነዚህን ፋይሎች ከጥሬው (raw) መረጃችን ጋር ማደባለቅ አንፈልግም!
+
+<<<SEG c30 markdown>>>
+<!-- EN
+### Clipping a spatial dataset to a smaller study area
+
+Now, we're ready to clip the MOD16 ET data to our basin. We can clip these datasets using `rasterio`, but we'd ultimately like to work with the data as an `xarray` Dataset. **Let's use `rioxarray`, again, so we can combine the strengths of the `rasterio` and `xarray` libraries.**
+-->
+### የቦታ መረጃ ስብስብን በአነስተኛ የጥናት ቦታ ልክ መቁረጥ
+
+አሁን የMOD16 ET መረጃን በተፋሰሳችን ልክ ለመቁረጥ ዝግጁ ነን። እነዚህን የመረጃ ስብስቦች በ`rasterio` መቁረጥ እንችላለን፤ ሆኖም በመጨረሻ መረጃውን በ`xarray` Dataset መልክ ልንሠራበት እንፈልጋለን። **ስለዚህ የ`rasterio`ንና የ`xarray`ን ላይብረሪዎች ጠንካራ ጎኖች ለማጣመር እንደገና `rioxarray`ን እንጠቀም።**
+
+<<<SEG c31.L5.C0 comment>>>
+<!-- EN
+# Project the MOD16 data to match the CRS of our basin
+-->
+# የMOD16 መረጃውን ከተፋሰሳችን CRS ጋር እንዲጣጣም ወደዚያው CRS መቀየር
+
+<<<SEG c31.L8.C0 comment>>>
+<!-- EN
+# Clip the MOD16 data to the boundary of our basin; plot the result
+-->
+# የMOD16 መረጃውን በተፋሰሳችን ወሰን ልክ መቁረጥ፤ ውጤቱን በግራፍ ማሳየት
+
+<<<SEG c32 markdown>>>
+<!-- EN
+What's nice about this plot is that we can actually see the Yellowstone River where it exits the basin, at the top-right of the image, near Sydney, Montana.
+
+**Now, we're ready to do this for each our files. We'll go ahead and calculate the basin-wide ET in the same step, for each file.**
+-->
+የዚህ ግራፍ መልካም ጎን፣ የየሎውስቶን ወንዝ ከተፋሰሱ የሚወጣበትን ቦታ በምስሉ የላይኛው ቀኝ ጥግ፣ በሲድኒ፣ ሞንታና (Sidney, Montana) አቅራቢያ በግልጽ ማየት መቻላችን ነው።
+
+**አሁን ይህንኑ ሂደት ለእያንዳንዱ ፋይላችን ለመሥራት ዝግጁ ነን። በዚያው ደረጃ ለእያንዳንዱ ፋይል የመላውን ተፋሰስ ET እናሰላለን።**
+
+<<<SEG c33.L1.C0 comment>>>
+<!-- EN
+# Create an empty list to store the basin-scale ET
+-->
+# በተፋሰስ ደረጃ የሚሰላውን ET የምናስቀምጥበት ባዶ ሊስት መፍጠር
+
+<<<SEG c33.L7.C4 comment>>>
+<!-- EN
+# Project the MOD16 data to match the CRS of our basin
+-->
+# የMOD16 መረጃውን ከተፋሰሳችን CRS ጋር እንዲጣጣም ወደዚያው CRS መቀየር
+
+<<<SEG c33.L10.C4 comment>>>
+<!-- EN
+# Clip the MOD16 data to the boundary of our basin
+-->
+# የMOD16 መረጃውን በተፋሰሳችን ወሰን ልክ መቁረጥ
+
+<<<SEG c33.L13.C4 comment>>>
+<!-- EN
+# Again, we take the mean because it is equivalent to spatially
+-->
+# አሁንም አማካዩን (mean) የምንወስደው፣ በእያንዳንዱ ፒክሰል ያለውን የውሃ ዓምድ
+
+<<<SEG c33.L14.C4 comment>>>
+<!-- EN
+#    distributing the columns of water in each pixel
+-->
+#    በቦታ ላይ እኩል ከማሰራጨት (spatially distributing) ጋር ተመሳሳይ ስለሆነ ነው
+
+<<<SEG c34 markdown>>>
+<!-- EN
+---
+
+## Obtaining basin-scale runoff data
+-->
+---
+
+## በተፋሰስ ደረጃ የገጽ ፍሳሽ መረጃ ማግኘት
+
+<<<SEG c35 markdown>>>
+<!-- EN
+We now have one more piece of our basin-scale water budget. We're just missing runoff. This can be difficult to obtain in many areas; it's generally only available for *closed basins* where the output stream is gauged. This is the case for the Yellowstone River but also for thousands of basins world-wide. We obtained the gauge data from [HYSETS, which you can read more about here (link).](https://www.nature.com/articles/s41597-020-00583-2)
+
+The HYSETS data are difficult to work with, so we've already done the work of subsetting the data to the Yellowstone River. HYSETS provides data on a number of things about a basin, but we're particularly interested in the **discharge** rate and the **drainage area.**
+-->
+አሁን ለተፋሰሳችን የውሃ ሚዛን የሚያስፈልገንን ሌላ አንድ ክፍል አግኝተናል። የሚጎድለን የገጽ ፍሳሽ ብቻ ነው። ይህን መረጃ በብዙ አካባቢዎች ማግኘት አስቸጋሪ ሊሆን ይችላል፤ በአጠቃላይ የሚገኘው መውጫ ወንዛቸው የፍሰት መለኪያ ጣቢያ (gauge) ላላቸው *ዝግ ተፋሰሶች* (closed basins) ብቻ ነው። የየሎውስቶን ወንዝም ሆነ በዓለም ዙሪያ ያሉ በሺዎች የሚቆጠሩ ተፋሰሶች ይህንን ሁኔታ ያሟላሉ። የመለኪያ ጣቢያውን መረጃ ያገኘነው ከ[HYSETS ነው፤ ስለ HYSETS እዚህ የበለጠ ማንበብ ይችላሉ (ሊንክ)።](https://www.nature.com/articles/s41597-020-00583-2)
+
+የHYSETS መረጃ ለአጠቃቀም አስቸጋሪ ስለሆነ፣ የየሎውስቶን ወንዝን ብቻ የሚመለከተውን ክፍል ለይተን የማውጣቱን ሥራ ቀድመን ሠርተናል። HYSETS ስለ አንድ ተፋሰስ የተለያዩ መረጃዎችን ያቀርባል፤ እኛ ግን በተለይ የምንፈልገው **የፍሰት መጠን (discharge rate)** እና **የፍሳሽ ክልል ስፋት (drainage area)** ነው።
+
+<<<SEG c37 markdown>>>
+<!-- EN
+As we're currently just looking at a 10-year period from 2014 through 2023, let's slice the data to that time range.
+-->
+አሁን የምንመለከተው ከ2014 እስከ 2023 ያለውን የ10 ዓመት ጊዜ ብቻ ስለሆነ፣ ለዚያ የጊዜ ክልል የሚሆነውን መረጃ ብቻ ለይተን እናውጣ።
+
+<<<SEG c39 markdown>>>
+<!-- EN
+Our discharge data appear to be in units of cubic meters per second, or [m<sup>3</sup> sec<sup>-1</sup>]. However, our precipitation and ET data are in millimeters per unit time. We'll need to do a conversion:
+
+- First, because the HYSETS data are actually in daily time steps, we'll convert the discharge rates to [m<sup>3</sup> day<sup>-1</sup>].
+- Then, we'll sum up the daily discharge rates to get the total discharge for a year.
+-->
+የፍሰት መጠን መረጃችን አሃድ ሜትር ኩብ በሰከንድ፣ ማለትም [m<sup>3</sup> sec<sup>-1</sup>] ይመስላል። ሆኖም የዝናብና የET መረጃዎቻችን የሚለኩት በሚሊሜትር በአንድ የጊዜ አሃድ ነው። ስለዚህ የአሃድ ለውጥ ማድረግ ያስፈልገናል፦
+
+- በመጀመሪያ፣ የHYSETS መረጃ በእርግጥ ዕለታዊ የጊዜ ደረጃ ያለው ስለሆነ፣ የፍሰት መጠኑን ወደ [m<sup>3</sup> day<sup>-1</sup>] እንለውጣለን።
+- ከዚያም የአንድ ዓመት ጠቅላላ ፍሰት ለማግኘት ዕለታዊ የፍሰት መጠኖቹን እንደምራለን።
+
+<<<SEG c40.L1.C0 comment>>>
+<!-- EN
+# Compute total daily discharge based on the mean rate
+-->
+# ከአማካዩ የፍሰት መጠን (rate) ተነሥቶ የዕለቱን ጠቅላላ ፍሰት (discharge) ማስላት
+
+<<<SEG c41.L1.C0 comment>>>
+<!-- EN
+# https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#dateoffset-objects
+-->
+# https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#dateoffset-objects
+
+<<<SEG c41.L3.C0 comment>>>
+<!-- EN
+# Compute annual discharge
+-->
+# ዓመታዊ ፍሰትን (annual discharge) ማስላት
+
+<<<SEG c42 markdown>>>
+<!-- EN
+`xarray` doesn't know how to label the vertical axis for the plot, because we just created the new `'discharge_total'` dataset and didn't provide any metadata. But the units are now [m<sup>3</sup> year<sup>-1</sup>].
+-->
+አዲሱን `'discharge_total'` የመረጃ ስብስብ ገና የፈጠርነው ስለሆነና ምንም ሜታዳታ (metadata) ስላልሰጠነው፣ `xarray` የግራፉን ቁመታዊ ዘንግ እንዴት መሰየም እንዳለበት አያውቅም። ሆኖም አሃዱ አሁን [m<sup>3</sup> year<sup>-1</sup>] ሆኗል።
+
+<<<SEG c43 markdown>>>
+<!-- EN
+### Calculating basin area
+
+The last step is to determine the area of our basin. We'll use the area to convert discharge rates, currently a volume per unit time, to a vertical height of water (millimeters) per unit time.
+
+There are two ways we could calculate the area of our basin. First, HYSETS reports the basin area as the **drainage area.**
+
+Second, because we have our basin mapped as polygon, we could simply calculate the area of that polygon. We want to make sure that we measure area in meters, not degrees. The CRS of our new basin Shapefile, below, indicates that the X and Y axes are measured in meters, so that's a good sign.
+-->
+### የተፋሰሱን ስፋት ማስላት
+
+የመጨረሻው ደረጃ የተፋሰሳችንን ስፋት ማወቅ ነው። ስፋቱን የምንጠቀመው፣ አሁን በአንድ የጊዜ አሃድ የሚያልፍ መጠነ ይዘት (volume) ሆኖ የተገለጸውን የፍሰት መጠን፣ በአንድ የጊዜ አሃድ ወደሚገለጽ የውሃ ከፍታ (ሚሊሜትር) ለመለወጥ ነው።
+
+የተፋሰሳችንን ስፋት ለማስላት ሁለት መንገዶች አሉ። የመጀመሪያው፣ HYSETS የተፋሰሱን ስፋት **የፍሳሽ ክልል ስፋት** በሚል ስያሜ ይዘግባል።
+
+ሁለተኛው፣ ተፋሰሳችን በፖሊጎን (polygon) ተወክሎ በካርታ ላይ ስላለ፣ የዚያን ፖሊጎን ስፋት በቀላሉ ማስላት እንችላለን። ስፋቱን በዲግሪ ሳይሆን በሜትር መለካታችንን ማረጋገጥ እንፈልጋለን። ከዚህ በታች የሚታየው የአዲሱ የተፋሰስ Shapefile CRS፣ የX እና የY ዘንጎች በሜትር እንደሚለኩ ያሳያል፤ ይህ ጥሩ ምልክት ነው።
+
+<<<SEG c45 markdown>>>
+<!-- EN
+We can convert from square meters to square kilometers easily.
+-->
+ስኩዌር ሜትርን በቀላሉ ወደ ስኩዌር ኪሎ ሜትር መለወጥ እንችላለን።
+
+<<<SEG c46.L3.C0 comment>>>
+<!-- EN
+# Convert from [square meters] to [square kilometers]
+-->
+# ከ[ስኩዌር ሜትር] ወደ [ስኩዌር ኪሎ ሜትር (km2)] መለወጥ
+
+<<<SEG c47 markdown>>>
+<!-- EN
+How does this compare to the drainage area reported by HYSETS? It's pretty close!
+-->
+ይህ HYSETS ከዘገበው የፍሳሽ ክልል ስፋት ጋር ሲነጻጸር እንዴት ነው? በጣም ተቀራራቢ ነው!
+
+<<<SEG c49 markdown>>>
+<!-- EN
+### Computing basin-scale runoff
+
+Whichever estimate of the basin area we use, we can convert discharge volume to discharge height by dividing by the basin area. The result is an estimate of how much water, in millimeters, drained through the Yellowstone River each year if the entire basin were flooded to the same height.
+-->
+### በተፋሰስ ደረጃ የገጽ ፍሳሽን ማስላት
+
+የትኛውንም የተፋሰስ ስፋት ግምት ብንጠቀም፣ የፍሰቱን መጠነ ይዘት በተፋሰሱ ስፋት በማካፈል ወደ ፍሰት ከፍታ መለወጥ እንችላለን። ውጤቱ፣ መላው ተፋሰስ በእኩል ከፍታ በውሃ ቢሸፈን ኖሮ በየዓመቱ በየሎውስቶን ወንዝ በኩል የፈሰሰው ውሃ ስንት ሚሊሜትር እንደሚሆን የሚያሳይ ግምት ነው።
+
+<<<SEG c50.L1.C0 comment>>>
+<!-- EN
+# Get the [m year-1] that this basin drained through Yellowstone River,
+-->
+# ይህ ተፋሰስ በየሎውስቶን ወንዝ በኩል ያፈሰሰውን [m year-1] ማግኘት፣
+
+<<<SEG c50.L2.C0 comment>>>
+<!-- EN
+#  then convert from [m year-1] to [mm year-1]
+-->
+#  ከዚያም ከ[m year-1] ወደ [mm year-1] መለወጥ
+
+<<<SEG c51 markdown>>>
+<!-- EN
+---
+
+## Putting it all together
+
+We're now ready to complete our water budget. In this exercise, we're interested in how water inputs (precipitation) and water outputs (ET and runoff) balance, with the result being the estimated change in groundwater storage, $\Delta S$. We can re-arrange the terms of our water budget equation to obtain a formula for $\Delta S$.
+
+$$
+P = E + R + \Delta S \quad\rightarrow\quad \Delta S = P - (E + R)
+$$
+
+Let's open the precipitation data we created earlier.
+-->
+---
+
+## ሁሉንም በአንድ ላይ ማቀናጀት
+
+አሁን የውሃ ሚዛናችንን ለማጠናቀቅ ዝግጁ ነን። በዚህ መልመጃ የምንፈልገው የውሃ ግብዓቶች (ዝናብ) እና የውሃ ወጪዎች (ET እና የገጽ ፍሳሽ) እንዴት እንደሚመጣጠኑ ማየት ነው፤ ውጤቱም የተገመተው የከርሰ ምድር ውሃ ክምችት ለውጥ፣ ማለትም $\Delta S$ ይሆናል። ለ$\Delta S$ ቀመር ለማግኘት የውሃ ሚዛን እኩልታችንን ክፍሎች እንደገና ማደራጀት እንችላለን።
+
+$$
+P = E + R + \Delta S \quad\rightarrow\quad \Delta S = P - (E + R)
+$$
+
+ቀደም ብለን ያዘጋጀነውን የዝናብ መረጃ እንክፈት።
+
+<<<SEG c55 markdown>>>
+<!-- EN
+Before we compute $\Delta S$, let's compare these three water fluxes together over time. As we would expect, they are moderately correlated: lower precipitation levels would certainly imply lower levels of ET and runoff. We can see that 2020 and 2021 were relatively dry years for this basin.
+-->
+$\Delta S$ን ከማስላታችን በፊት፣ እነዚህን ሦስት የውሃ ፍሰቶች (fluxes) በጊዜ ሂደት እናነጻጽራቸው። እንደጠበቅነው በመካከላቸው መጠነኛ ተዛምዶ (correlation) አለ፤ የዝናብ መጠን ዝቅተኛ ሲሆን የET እና የገጽ ፍሳሽ መጠንም ዝቅተኛ እንደሚሆን ግልጽ ነው። 2020 እና 2021 ለዚህ ተፋሰስ በአንጻራዊነት ደረቅ ዓመታት እንደነበሩ ማየት እንችላለን።
+
+<<<SEG c58 markdown>>>
+<!-- EN
+**The final result gives us an estimate of how groundwater storage may have been affected by the balance of water inputs and outputs over this 10-year time period.**
+-->
+**የመጨረሻው ውጤት፣ በዚህ የ10 ዓመት ጊዜ ውስጥ በውሃ ግብዓቶችና ወጪዎች መካከል የነበረው ሚዛን የከርሰ ምድር ውሃ ክምችትን እንዴት ሊነካው እንደሚችል የሚያሳይ ግምት ይሰጠናል።**
